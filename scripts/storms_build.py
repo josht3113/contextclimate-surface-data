@@ -15,7 +15,7 @@ Storm record (all times are whole hours since 1970-01-01 UTC):
   id   "YYYYMMDDHH-k" (genesis analysis, k-th storm that formed then)
   t    genesis time
   ty   P Pacific (incl. Great Basin) · A Alberta clipper · C Colorado/lee · G Gulf · E East Coast ·
-       T tropical · M Midwest (Great Lakes, Ohio/Tennessee valleys) · N Canada / interior Northeast · O other
+       T tropical · M Midwest & Tennessee Valley (upper Midwest, Great Lakes, Ohio and Tennessee valleys) · N Canada / interior Northeast · O other
   f    flags: n nor'easter (Oct–Apr, up or out along the coast, within 600 km of 40°N 70°W) · b bomb · j redevelopment jump · q quasi-stationary or heat low ·
        m merged into another low · a still active · y active and younger than 24 h ·
        k deep (see SIG_*) · s significant (k, bomb or tropical) · u passed within 300 km of the lower 48
@@ -101,7 +101,7 @@ def us48(lat, lon):
 
 TYPES = [
     ["P", "Pacific"], ["A", "Alberta clipper"], ["C", "Colorado / lee"], ["G", "Gulf"],
-    ["E", "East Coast"], ["T", "Tropical"], ["M", "Midwest"], ["N", "Canada"], ["O", "Other"],
+    ["E", "East Coast"], ["T", "Tropical"], ["M", "Midwest & Tennessee Valley"], ["N", "Canada"], ["O", "Other"],
 ]
 
 
@@ -293,7 +293,7 @@ def genesis_type(lat, lon):
         return "G"
     if east_coast(lat, lon):
         return "E"
-    if 31 < lat < 49 and -98 < lon <= -78:                       # Great Lakes, Ohio and Tennessee valleys
+    if 31 < lat < 49 and -98 < lon <= -78:                       # Midwest & Tennessee Valley: upper Midwest, Great Lakes, Ohio and Tennessee valleys
         return "M"
     if lat >= 49 or (lat >= 44 and lon > -80):                    # Canada and the interior Northeast
         return "N"
