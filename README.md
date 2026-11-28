@@ -30,6 +30,9 @@ coded surface bulletin since 2003 whenever a new analysis is in.
 
 - `storms/index.json` — years and storm counts, the latest analysis, CPC ONI / NAO / PNA.
 - `storms/tracks/YYYY.json.gz` — storms that formed in that year (record format in `scripts/storms_build.py`).
+- `storms/notable.json.gz` — notable storms since 1940: every storm on the NESIS list plus others in
+  `scripts/storms_notable.csv`. Before 2003 they are tracked from ERA5; after, they are the WPC storms (which also
+  carry the name in the year files).
 
 Positions are smoothed (`scripts/storms_smooth.py`: a Gaussian-weighted local linear fit over
 about ±12 h, wider for the whole-degree positions before 2011); pressures are WPC's.
@@ -41,13 +44,22 @@ that (cached; 0.6 mb bias to R1 removed). A storm is *significant* when it is th
 800 km and at least 8 mb deep for 24 h in all (flag `k`), or a bomb or tropical cyclone; flag `u`
 marks storms that passed within 300 km of the lower 48 (`scripts/us48_mask.json`).
 
-Method (`scripts/storms_track.py`): each analysis's lows are matched to the next analysis by
-minimum-cost assignment (distance from the predicted position plus pressure change, gated at
-100 km/h); a low may miss one analysis. Storms last at least 24 h. A secondary low east of the
-Rockies that forms 200–900 km downstream of a primary of 1012 mb or lower, deepens at least
-4 mb in 24 h and becomes as deep as the primary while it dies takes over the storm (drawn as a
-jump). Tropical cyclones are not in WPC's list of lows, so IBTrACS positions are added where
-WPC has none within 300 km.
+Method: each analysis's lows are matched to the next analysis by minimum-cost assignment
+(`scripts/storms_track.py`: distance from the predicted position plus pressure change, gated at
+100 km/h); a low may miss one analysis. Lows are then grouped into systems (`scripts/storms_system.py`):
+every low within 450 km of a deeper centre, or a secondary at least 4 mb shallower within 800 km,
+belongs to that centre's system. A storm follows its system's main low, which changes only when
+another centre is 2 mb deeper after counting distance (150 km = 1 mb), or the main low is gone; the
+other centres are kept as side pieces. Storms last at least 24 h. A secondary that forms
+200–900 km downstream of a dying primary east of the Rockies and deepens at least 4 mb in 24 h
+takes over the storm (drawn as a jump). Tropical cyclones are not in WPC's list of lows, so IBTrACS
+positions are added where WPC has none within 300 km.
+
+Notable storms before 2003 (`scripts/storms_era5.py`, run once): low centres every 3 h from ERA5
+mean sea-level pressure (minima after light smoothing, at least 1.5 mb below a 300 km ring, below
+1016 mb, not over ground higher than 1500 m), from three days before to two days after each storm,
+tracked with the same code; the storm meant is the one whose low passed closest to the listed point
+and deepest. The output is `static/storm-historic.json.gz`.
 
 Bulletin months are kept in the Actions cache and fetched again from the IEM archive when missing.
 
@@ -58,6 +70,8 @@ Bulletin months are kept in the Actions cache and fetched again from the IEM arc
 - IBTrACS v04r01 (NOAA NCEI), North Atlantic and eastern North Pacific — tropical cyclone positions for the storm tracks.
 - NOAA CPC Oceanic Niño Index and monthly NAO / PNA indices.
 - NCEP/NCAR Reanalysis 1 sea-level pressure (NOAA PSL) and GFS analyses (NOAA Open Data on AWS) — storm depth.
+- ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service), from the public analysis-ready copy on Google Cloud — notable storms before 2003.
+- NESIS values: Kocin and Uccellini (2004) and NOAA NCEI.
 
 ## Workflow
 

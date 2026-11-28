@@ -7,9 +7,13 @@ Inputs (kept in the Actions cache with the rest of data/, refetched when missing
   data/storms/bulletins/YYYY/MM.json.gz   WPC coded surface bulletins (storms_csb.py)
   data/storms/side/                       IBTrACS (NA + EP), CPC ONI / NAO / PNA
 
+  scripts/storms_notable.csv              notable storms (NESIS list and others), with a point the low passed near
+  static/storm-historic.json.gz           ERA5 low centres for the notable storms before 2003 (storms_era5.py)
+
 Published (data/site/storms/):
   index.json            years, latest analysis, climate indices, method constants
   tracks/YYYY.json.gz   storms that formed in YYYY
+  notable.json.gz       notable storms, 1940 on: ERA5 tracks before 2003, copies of the WPC storms after
 
 Storm record (all times are whole hours since 1970-01-01 UTC):
   id   "YYYYMMDDHH-k" (genesis analysis, k-th storm that formed then)
@@ -31,7 +35,9 @@ Storm record (all times are whole hours since 1970-01-01 UTC):
   sd   faint pieces [{h, la, lo, p}]: the primary after a jump, the secondary before it
   x    point-index ranges [[i0, i1], ...] taken from IBTrACS (tropical / post-tropical positions)
   d    depth (mb) at each point: 750 km ring-mean pressure minus central pressure (-99 = unknown); dm its maximum
-  Positions are smoothed (storms_smooth.py); pressures are WPC's.
+  nm   notable storms: name · ne [NESIS value, category 1–5] · src "e" when the track is from ERA5
+  Positions are smoothed (storms_smooth.py); pressures are WPC's (ERA5's for src "e").
+  A storm follows the main low of its system (storms_system.py): the other centres are side pieces.
 """
 from __future__ import annotations
 
@@ -56,6 +62,7 @@ import requests
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storms_csb as csb                      # noqa: E402
 import storms_track as trk                    # noqa: E402
+import storms_system as sysm                  # noqa: E402
 import storms_smooth as smo                   # noqa: E402
 import storms_depth as dep                    # noqa: E402
 
@@ -80,6 +87,10 @@ ONI_SEASONS = ["DJF", "JFM", "FMA", "MAM", "AMJ", "MJJ", "JJA", "JAS", "ASO", "S
 # significant storm: the deepest low within PRIMARY_KM, at least SIG_DEPTH mb below the ring mean,
 # for SIG_HOURS in all (12 h for a storm still going) — flag k; bombs and tropical cyclones always
 PRIMARY_KM = 800.0
+NOTABLE_CSV = Path(os.path.dirname(os.path.abspath(__file__))) / "storms_notable.csv"
+HISTORIC = Path(os.path.dirname(os.path.abspath(__file__))).parent / "static" / "storm-historic.json.gz"
+NOTABLE_KM = 700.0           # a notable storm's low passed this close to its listed point
+NESIS_CATS = [(10.0, 5), (6.0, 4), (4.0, 3), (2.5, 2), (1.0, 1)]
 SIG_DEPTH = 8.0
 SIG_HOURS = 24
 SIG_HOURS_ACTIVE = 12
@@ -327,9 +338,11 @@ def benchmark(points):
     return round(d if side >= 0 else -d), t
 
 
-def bergeron(points):
-    """[(i, j, N, dp)] for every pair 24 h apart within a jump-free stretch."""
+def bergeron(points, swdp=None):
+    """[(i, j, N, dp)] for every pair 24 h apart within a jump-free stretch. swdp: hour → mb the path
+    dropped by changing to a deeper centre of the same system, which is not deepening."""
     out = []
+    swdp = swdp or {}
     times = [p[0] for p in points]
     seg = [0] * len(points)
     for k in range(1, len(points)):
@@ -344,7 +357,8 @@ def bergeron(points):
         if j is None or seg[j] != seg[i]:
             continue
         dt = times[j] - t
-        dp = (p - points[j][3]) * 24 / dt
+        drop = p - points[j][3] - sum(v for tt, v in swdp.items() if t < tt <= times[j])
+        dp = drop * 24 / dt
         phi = (la + points[j][1]) / 2
         if phi < 15:
             continue
@@ -369,7 +383,7 @@ def load_frames(broot: Path):
 
 
 def primary(lows, lat, lon, p):
-    """No deeper low within PRIMARY_KM at the same analysis."""
+    """No clearly deeper low within PRIMARY_KM at the same analysis."""
     if lows is None or not len(lows):
         return True
     deeper = lows[:, 2] < p - 0.01
@@ -455,7 +469,7 @@ def analyse(storms, latest_t, tc_names, depth=None, lows_at=None):
                     mi = "A"
         # bombs
         bw, bg, dp = [], None, None
-        for i, j, n, d in bergeron(pts):
+        for i, j, n, d in bergeron(pts, getattr(s, "sw", None)):
             if bg is None or n > bg:
                 bg, dp = n, d
             if n >= 1:
@@ -542,9 +556,89 @@ def write_gz(path: Path, obj):
 
 def code_hash():
     h = hashlib.sha1()
-    for f in ("storms_csb.py", "storms_track.py", "storms_smooth.py", "storms_depth.py", "storms_build.py"):
+    for f in ("storms_csb.py", "storms_track.py", "storms_system.py", "storms_smooth.py", "storms_depth.py", "storms_build.py",
+              "storms_notable.csv"):
         h.update(Path(os.path.dirname(os.path.abspath(__file__)), f).read_bytes())
+    if HISTORIC.exists():
+        h.update(HISTORIC.read_bytes())
     return h.hexdigest()[:12]
+
+
+def nesis(row):
+    v = (row.get("nesis_ncei") or row.get("nesis_ku") or "").strip()
+    if not v:
+        return None
+    v = float(v)
+    return [round(v, 2), next((c for lim, c in NESIS_CATS if v >= lim), 1)]
+
+
+def pick(recs, ev):
+    """The storm a notable-storm row means: active in its dates with its low within NOTABLE_KM of the
+    row's point; of those (significant storms first), the closest and deepest (100 km counts like 5 mb)."""
+    a = thours(ev["start"].replace("-", "") + "00") - 12
+    b = thours(ev["end"].replace("-", "") + "21") + 12
+    la, lo = float(ev["lat"]), float(ev["lon"])
+    best = None
+    for r in recs:
+        ts = [r["t"] + h for h in r["h"]]
+        if ts[-1] < a or ts[0] > b:
+            continue
+        near = [(float(trk.hav(la, lo, r["la"][i] / 10, r["lo"][i] / 10)), r["p"][i]) for i, t in enumerate(ts) if a <= t <= b]
+        if not near:
+            continue
+        d = min(q[0] for q in near)
+        if d > NOTABLE_KM:
+            continue
+        score = (0 if "s" in r["f"] else 100) + d / 100 + (min(q[1] for q in near) - 1000) / 5
+        if best is None or score < best[0]:
+            best = (score, r)
+    return best[1] if best else None
+
+
+def notable(by_year, log=log):
+    """Notable storms: NESIS storms and others in storms_notable.csv. Before the bulletins, tracked from
+    ERA5 low centres with the same code; after, the WPC storm (which also gets the name)."""
+    if not NOTABLE_CSV.exists():
+        return []
+    rows = list(csv.DictReader(open(NOTABLE_CSV)))
+    hist = {}
+    if HISTORIC.exists():
+        with gzip.open(HISTORIC, "rt") as f:
+            for ev in json.load(f)["events"]:
+                hist[(ev["start"], ev["name"])] = ev
+    out = []
+    for ev in rows:
+        rec = None
+        if int(ev["start"][:4]) < FIRST_YEAR:
+            h = hist.get((ev["start"], ev["name"]))
+            if not h:
+                continue
+            frames, dmap = [], {}
+            for key, lows in h["frames"]:
+                t = thours(key)
+                frames.append((t, np.array([l[:3] for l in lows], float).reshape(-1, 3)))
+                for l in lows:
+                    if l[3] is not None:
+                        dmap[(key, l[0], l[1])] = l[3]
+            frames.sort(key=lambda f: f[0])
+            storms = sysm.build_storms(frames)
+            recs = analyse(storms, 10 ** 9, {}, lambda key, la, lo, p: dmap.get((key, la, lo)), dict(frames))
+            rec = pick(recs, ev)
+            if rec:
+                rec = dict(rec, src="e", id="h" + rec["id"])
+        else:
+            y0 = int(ev["start"][:4])
+            rec = pick(by_year.get(y0, []) + by_year.get(y0 - 1, []), ev)
+        if not rec:
+            log(f"  notable: no storm found for {ev['start']} {ev['name']}")
+            continue
+        rec["nm"] = ev["name"]
+        ne = nesis(ev)
+        if ne:
+            rec["ne"] = ne
+        out.append(rec)
+    out.sort(key=lambda r: r["t"])
+    return out
 
 
 def run(data: Path, force=False, now=None, offline=False):
@@ -584,7 +678,7 @@ def run(data: Path, force=False, now=None, offline=False):
     frames = [f for f in frames if year_of(f[0]) >= FIRST_YEAR]
     frames, tc_names = inject_tc(frames, tc_by_t)
     tracks = trk.link(frames)
-    storms = trk.build_storms(tracks)
+    storms = sysm.build_storms(frames, tracks)
     lows_at = {t: lows for t, lows in frames}
     recs = analyse(storms, latest_t, tc_names, depth, lows_at)
     log(f"  {len(tracks)} tracklets → {len(recs)} storms ({time.time() - t_start:.0f} s)")
@@ -592,6 +686,8 @@ def run(data: Path, force=False, now=None, offline=False):
     by_year = defaultdict(list)
     for r in recs:
         by_year[year_of(r["t"])].append(r)
+    notable_recs = notable(by_year)                  # also names the WPC-era storms in the year files
+    log(f"  {len(notable_recs)} notable storms ({time.time() - t_start:.0f} s)")
     years = {}
     bul_year = Counter(); hr_year = Counter()
     for _m, doc in months:
@@ -614,12 +710,14 @@ def run(data: Path, force=False, now=None, offline=False):
         "years": years,
         "types": TYPES,
         "method": {
-            "minLifeH": trk.MIN_LIFE_H, "gateKmh": trk.MAX_SPEED, "jumpKm": list(trk.JUMP_KM),
+            "minLifeH": trk.MIN_LIFE_H, "gateKmh": trk.MAX_SPEED, "systemKm": sysm.SYS_KM, "jumpKm": list(trk.JUMP_KM),
             "bench": list(BENCH), "overKm": OVER_KM,
             "ringKm": dep.RING_KM, "sigDepth": SIG_DEPTH, "sigHours": SIG_HOURS, "primaryKm": PRIMARY_KM,
         },
         "indices": {"oni": oni, "nao": nao, "pna": pna},
     }
+    write_gz(tmp / "notable.json.gz", {"v": VERSION, "storms": notable_recs})
+    index["notable"] = len(notable_recs)
     (tmp / "index.json").write_text(json.dumps(index, separators=(",", ":")))
     shutil.rmtree(site, ignore_errors=True)
     os.replace(tmp, site)
