@@ -1,0 +1,25 @@
+name: Storm ERA5 (one-off)
+on:
+  push:
+    branches: [storm-era5]
+permissions:
+  contents: write
+jobs:
+  era5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install xarray zarr gcsfs numpy scipy requests
+      - run: python scripts/storms_era5.py --out era5_out/storm-historic.json.gz --only "$(cat era5_only.txt 2>/dev/null || true)"
+      - name: Commit output
+        if: always()
+        run: |
+          git config user.name "probe-bot"; git config user.email "probe@users.noreply.github.com"
+          git checkout --orphan storm-era5-out
+          git rm -rf --cached . >/dev/null
+          git add -f era5_out
+          git commit -m "era5" -q
+          git push -f origin storm-era5-out
