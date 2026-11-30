@@ -14,6 +14,8 @@ Published (data/site/storms/):
   index.json            years, latest analysis, climate indices, method constants
   tracks/YYYY.json.gz   storms that formed in YYYY
   notable.json.gz       notable storms, 1940 on: ERA5 tracks before 2003, copies of the WPC storms after
+  curated.json.gz       major and notable storms 1940 → latest ERA5T from CNECT ERA5 system tracks
+                        (copy of static/storm-curated.json.gz, built monthly by scripts/curated/curate.py)
 
 Storm record (all times are whole hours since 1970-01-01 UTC):
   id   "YYYYMMDDHH-k" (genesis analysis, k-th storm that formed then)
@@ -36,6 +38,9 @@ Storm record (all times are whole hours since 1970-01-01 UTC):
   x    point-index ranges [[i0, i1], ...] taken from IBTrACS (tropical / post-tropical positions)
   d    depth (mb) at each point: 750 km ring-mean pressure minus central pressure (-99 = unknown); dm its maximum
   nm   notable storms: name · ne [NESIS value, category 1–5] · src "e" when the track is from ERA5
+  curated records (src "c", CNECT): rsi {region: [RSI value, category]} · w reasons (n NESIS, r RSI, h hand-picked,
+       p ≤ 980 mb near the lower 48, b bomb ≥ 1.5 near the US) · pt was tropical earlier · pu lowest pressure near the lower 48;
+       jumps (j) are CNECT centre switches. curated events: snowstorms with no tracked low {a, b, nm, ne, rsi, sn daily snow centres}
   Positions are smoothed (storms_smooth.py); pressures are WPC's (ERA5's for src "e").
   A storm follows the main low of its system (storms_system.py): the other centres are side pieces.
 """
@@ -89,6 +94,7 @@ ONI_SEASONS = ["DJF", "JFM", "FMA", "MAM", "AMJ", "MJJ", "JJA", "JAS", "ASO", "S
 PRIMARY_KM = 800.0
 NOTABLE_CSV = Path(os.path.dirname(os.path.abspath(__file__))) / "storms_notable.csv"
 HISTORIC = Path(os.path.dirname(os.path.abspath(__file__))).parent / "static" / "storm-historic.json.gz"
+CURATED = Path(os.path.dirname(os.path.abspath(__file__))).parent / "static" / "storm-curated.json.gz"   # monthly, storms-curated.yml
 NOTABLE_KM = 700.0           # a notable storm's low passed this close to its listed point
 NESIS_CATS = [(10.0, 5), (6.0, 4), (4.0, 3), (2.5, 2), (1.0, 1)]
 SIG_DEPTH = 8.0
@@ -561,6 +567,8 @@ def code_hash():
         h.update(Path(os.path.dirname(os.path.abspath(__file__)), f).read_bytes())
     if HISTORIC.exists():
         h.update(HISTORIC.read_bytes())
+    if CURATED.exists():
+        h.update(CURATED.read_bytes())
     return h.hexdigest()[:12]
 
 
@@ -718,6 +726,11 @@ def run(data: Path, force=False, now=None, offline=False):
     }
     write_gz(tmp / "notable.json.gz", {"v": VERSION, "storms": notable_recs})
     index["notable"] = len(notable_recs)
+    if CURATED.exists():
+        shutil.copyfile(CURATED, tmp / "curated.json.gz")
+        with gzip.open(CURATED, "rt") as f:
+            cur = json.load(f)
+        index["curated"] = {"n": len(cur["storms"]), "events": len(cur.get("events", [])), "through": cur.get("through")}
     (tmp / "index.json").write_text(json.dumps(index, separators=(",", ":")))
     shutil.rmtree(site, ignore_errors=True)
     os.replace(tmp, site)

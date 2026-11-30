@@ -1,0 +1,173 @@
+name: Curated storms (monthly)
+
+# Major and notable storms for the Storm Tracks map (static/storm-curated.json.gz):
+#  1. pick up any newly posted year of the published CNECT ERA5 tracks (CanWIN/NSIDC; branch cnect-published)
+#  2. run the authors' CNECT code on ERA5/ERA5T from October of the last published year to the latest
+#     complete hour (scripts/cnect)
+#  3. refresh NCEI NESIS / RSI / Snowstorm Database and IBTrACS (scripts/curated/inputs)
+#  4. rebuild the list (scripts/curated/curate.py), commit it, and rebuild the site files
+on:
+  schedule:
+    - cron: "23 10 6 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: storms-curated
+  cancel-in-progress: false
+
+env:
+  CNECT_SHA: bb99bb8338a8a81eaec6fe91a03e96f7eafde5b6
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      months: ${{ steps.p.outputs.months }}
+      last: ${{ steps.p.outputs.last }}
+      end: ${{ steps.p.outputs.end }}
+      start: ${{ steps.p.outputs.start }}
+      split: ${{ steps.p.outputs.split }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q xarray zarr gcsfs numpy
+      - name: Published CNECT years
+        run: |
+          git clone -q --depth 1 -b cnect-published "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" pub
+          python scripts/cnect/pub_update.py pub | tee pub.log
+          cd pub && if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A && git commit -qm "published CNECT: $(grep '^added' ../pub.log | tr '\n' ' ')" && git push -q origin cnect-published
+          fi
+      - id: p
+        run: |
+          python3 - <<'PY' >> $GITHUB_OUTPUT
+          import json, sys, datetime as dt, numpy as np, xarray as xr
+          lastpub = max(json.load(open('pub/out/meta.json'))['years'])
+          ds = xr.open_zarr("gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3", chunks=None, storage_options=dict(token="anon"))
+          stop = ds.attrs.get('valid_time_stop_era5t') or ds.attrs.get('valid_time_stop')
+          t = dt.datetime.fromisoformat(str(stop)[:19].replace(' ', 'T')).replace(minute=0, second=0)
+          t -= dt.timedelta(hours=t.hour % 3)
+          v = ds['mean_sea_level_pressure']
+          ok = lambda u: np.isfinite(v.sel(time=np.datetime64(u), latitude=slice(90, 0)).values).mean() >= 0.999
+          while not ok(t): t -= dt.timedelta(hours=3)
+          u = dt.datetime(t.year, t.month, 1)                     # the first gap in the final month ends the run
+          while u <= t:
+              if not ok(u): print('gap at', u, file=sys.stderr); t = u - dt.timedelta(hours=3); break
+              u += dt.timedelta(hours=3)
+          last = t.isoformat()
+          if (t + dt.timedelta(hours=3)).day == 1 and t.hour == 21: last = ''
+          y, m = lastpub, 10; L = []
+          while (y, m) <= (t.year, t.month):
+              L.append(f"{y}-{m:02d}"); y, m = (y + (m == 12), m % 12 + 1)
+          print('months=' + json.dumps(L)); print('last=' + last); print(f"end={t.year}-{t.month:02d}")
+          print(f"start={lastpub}-10"); print(f"split={lastpub + 1}01")
+          print('published through', lastpub, 'ERA5T through', t, file=sys.stderr)
+          PY
+          cat $GITHUB_OUTPUT
+
+  grid:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q xarray zarr gcsfs numpy scipy pandas netCDF4 pyproj
+      - run: python scripts/cnect/prep.py grid root
+      - uses: actions/upload-artifact@v4
+        with: { name: grid, path: root/, retention-days: 3 }
+
+  detect:
+    needs: [plan, grid]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: true
+      max-parallel: 20
+      matrix:
+        month: ${{ fromJson(needs.plan.outputs.months) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q xarray zarr gcsfs numpy scipy pandas netCDF4 pyproj
+      - run: git clone -q https://github.com/alexcrawford0927/cyclonetracking.git cn && git -C cn checkout -q $CNECT_SHA
+      - uses: actions/download-artifact@v4
+        with: { name: grid, path: root/ }
+      - run: |
+          M="${{ matrix.month }}"; LAST=""; [ "$M" = "${{ needs.plan.outputs.end }}" ] && LAST="${{ needs.plan.outputs.last }}"
+          PYTHONPATH="cn/Version 13_3 Scripts" python scripts/cnect/prep.py month root ${M%-*} ${M#*-} $LAST
+          rm -rf root/Projections
+      - uses: actions/upload-artifact@v4
+        with: { name: "m-${{ matrix.month }}", path: root/, retention-days: 3 }
+
+  track:
+    needs: [plan, detect]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy scipy pandas netCDF4
+      - run: git clone -q https://github.com/alexcrawford0927/cyclonetracking.git cn && git -C cn checkout -q $CNECT_SHA
+      - uses: actions/download-artifact@v4
+        with: { path: dl, pattern: "?-*" }
+      - uses: actions/download-artifact@v4
+        with: { name: grid, path: root/ }
+      - run: |
+          for d in dl/*/; do cp -r "$d". root/; done
+          python scripts/cnect/track.py "cn/Version 13_3 Scripts" "$PWD/root" ${{ needs.plan.outputs.start }} ${{ needs.plan.outputs.end }} ${{ needs.plan.outputs.last }}
+          mkdir -p run/out && cp -r root/CycloneTracking/tracking13_3E5R/BBox10/CSVSystem run/out/
+      - uses: actions/upload-artifact@v4
+        with: { name: run, path: run/, retention-days: 30 }
+
+  curate:
+    needs: [plan, track]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q -r requirements.txt pyshp
+      - run: git clone -q --depth 1 -b cnect-published "https://github.com/${{ github.repository }}.git" pub
+      - uses: actions/download-artifact@v4
+        with: { name: run, path: run/ }
+      - name: Refresh NCEI and IBTrACS inputs
+        run: python scripts/curated/refresh_inputs.py
+      - name: Build the list
+        env:
+          CNECT_PUB: pub/out
+          CNECT_SPLIT: ${{ needs.plan.outputs.split }}
+          SITE_OUT: static/storm-curated.json.gz
+        run: python scripts/curated/curate.py run /tmp/curated.json | grep -v '^  MISS'
+      - if: github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: curated
+          path: |
+            static/storm-curated.json.gz
+            scripts/curated/inputs/
+      - name: Commit and rebuild the site files
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add static/storm-curated.json.gz scripts/curated/inputs
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -qm "curated storms: through ${{ needs.plan.outputs.last || needs.plan.outputs.end }}"
+          git pull -q --rebase origin main && git push -q origin HEAD:main
+          gh workflow run update.yml --ref main
+      - name: Keepalive
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/storms-curated.yml/enable" || true
