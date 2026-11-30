@@ -12,18 +12,36 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       months: ${{ steps.p.outputs.months }}
+      last: ${{ steps.p.outputs.last }}
+      end: ${{ steps.p.outputs.end }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q xarray zarr gcsfs numpy
       - id: p
         run: |
           python3 - <<'PY' >> $GITHUB_OUTPUT
-          import json
-          c=json.load(open('scripts/cnect/run.json'))
-          y,m=map(int,c['start'].split('-')); y1,m1=map(int,c['end'].split('-')); L=[]
+          import json, sys, datetime as dt, numpy as np, xarray as xr
+          c=json.load(open('scripts/cnect/run.json')); last=c['last']; end=c['end']
+          if last=='auto':
+              ds=xr.open_zarr("gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3", chunks=None, storage_options=dict(token="anon"))
+              stop=ds.attrs.get('valid_time_stop_era5t') or ds.attrs.get('valid_time_stop')
+              print('attrs stop', stop, file=sys.stderr)
+              t=dt.datetime.fromisoformat(str(stop)[:19].replace(' ','T')) if stop else dt.datetime(2026,11,30)
+              t=t.replace(minute=0,second=0); t-=dt.timedelta(hours=t.hour%3)
+              v=ds['mean_sea_level_pressure']
+              while not np.isfinite(v.sel(time=np.datetime64(t), latitude=slice(60,20), longitude=slice(250,300)).values).all():
+                  t-=dt.timedelta(hours=3)
+              last=t.isoformat(); print('last', last, file=sys.stderr)
+              if t.hour==21 and (t+dt.timedelta(hours=3)).day==1: last=''   # month complete
+              end=f"{t.year}-{t.month:02d}"
+          y,m=map(int,c['start'].split('-')); y1,m1=map(int,end.split('-')); L=[]
           while (y,m)<=(y1,m1):
               L.append(f"{y}-{m:02d}"); y,m=(y+(m==12), m%12+1)
-          print('months='+json.dumps(L))
+          print('months='+json.dumps(L)); print('last='+last); print('end='+end)
           PY
+          cat $GITHUB_OUTPUT
   grid:
     runs-on: ubuntu-latest
     steps:
@@ -52,13 +70,13 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: grid, path: root/ }
       - run: |
-          M="${{ matrix.month }}"; LAST=$(python3 -c "import json;c=json.load(open('scripts/cnect/run.json'));print(c['last'] if c['end']=='$M' else '')")
+          M="${{ matrix.month }}"; LAST=""; [ "$M" = "${{ needs.plan.outputs.end }}" ] && LAST="${{ needs.plan.outputs.last }}"
           PYTHONPATH="cn/Version 13_3 Scripts" python scripts/cnect/prep.py month root ${M%-*} ${M#*-} $LAST
           rm -rf root/Projections
       - uses: actions/upload-artifact@v4
         with: { name: "m-${{ matrix.month }}", path: root/ }
   track:
-    needs: detect
+    needs: [plan, detect]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 300
@@ -74,13 +92,13 @@ jobs:
           mkdir -p root && for d in dl/*/; do cp -r "$d". root/; done
           find root -maxdepth 4 | head -30
           C=scripts/cnect/run.json
-          python scripts/cnect/track.py "cn/Version 13_3 Scripts" "$PWD/root" $(python3 -c "import json;c=json.load(open('$C'));print(c['start'],c['end'],c['last'])")
+          python scripts/cnect/track.py "cn/Version 13_3 Scripts" "$PWD/root" $(python3 -c "import json;print(json.load(open('$C'))['start'])") ${{ needs.plan.outputs.end }} ${{ needs.plan.outputs.last }}
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: tracking, path: root/CycloneTracking/tracking13_3E5R/ }
       - run: |
           OUT=$(python3 -c "import json;print(json.load(open('scripts/cnect/run.json'))['out'])")
-          mkdir -p out && cp -r root/CycloneTracking/tracking13_3E5R/BBox10/CSVSystem out/ && cp scripts/cnect/run.json out/
+          mkdir -p out && cp -r root/CycloneTracking/tracking13_3E5R/BBox10/CSVSystem out/ && cp scripts/cnect/run.json out/ && echo '${{ needs.plan.outputs.last }} ${{ needs.plan.outputs.end }}' > out/last.txt
           du -sh out
           git config user.name "probe-bot"; git config user.email "probe@users.noreply.github.com"
           git checkout -q --orphan "$OUT"; git rm -rf -q --cached . ; git add -f out; git commit -qm "CNECT run"; git push -q -f origin "$OUT"
