@@ -75,6 +75,9 @@ jobs:
           find root -maxdepth 4 | head -30
           C=scripts/cnect/run.json
           python scripts/cnect/track.py "cn/Version 13_3 Scripts" "$PWD/root" $(python3 -c "import json;c=json.load(open('$C'));print(c['start'],c['end'],c['last'])")
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: tracking, path: root/CycloneTracking/tracking13_3E5R/ }
       - run: |
           OUT=$(python3 -c "import json;print(json.load(open('scripts/cnect/run.json'))['out'])")
           mkdir -p out && cp -r root/CycloneTracking/tracking13_3E5R/BBox10/CSVSystem out/ && cp scripts/cnect/run.json out/

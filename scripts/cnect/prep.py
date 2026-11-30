@@ -47,7 +47,7 @@ def grid(root):
     yd[:-1, :] = hav(lat[:-1, :], lon[:-1, :], lat[1:, :], lon[1:, :]); yd[-1, :] = yd[-2, :]
     ds = era5()
     z = ds["geopotential_at_surface"]
-    z = z.isel(time=0) if "time" in z.dims else z
+    z = z.sel(time=np.datetime64("2000-01-01T00")) if "time" in z.dims else z   # ARCO is NaN before 1940
     zg = regrid(np.asarray(z.values, np.float32) / 9.80665, lat, lon)
     os.makedirs(f"{root}/Projections", exist_ok=True)
     f = netCDF4.Dataset(f"{root}/Projections/EASE2_N0_25km_Projection_uv.nc", "w")
@@ -55,7 +55,10 @@ def grid(root):
     for k, v in dict(lat=lat, lon=lon, xDistance=xd, yDistance=yd, z=zg).items():
         f.createVariable(k, "f8" if k in ("lat", "lon") else "f4", ("y", "x"), zlib=True)[:] = v
     f.close()
-    print("grid ok", float(np.nanmin(zg)), float(np.nanmax(zg)))
+    print("grid ok z", float(np.nanmin(zg)), float(np.nanmax(zg)), "nan frac", float(np.isnan(zg).mean()))
+    assert np.isfinite(zg[lat > 5]).all()
+    i = np.unravel_index(np.argmin(hav(lat, lon, 33.779, 146.871)), lat.shape)
+    print("published row y=561 x=491 (33.78N 146.87E) -> ours y,x =", i)
 
 
 _G = {}
@@ -99,6 +102,7 @@ def month(root, y, m, last=None):
         raise err
     with cfu.ThreadPoolExecutor(16) as ex:
         fields = list(ex.map(get, times))
+    assert all(np.isfinite(f[lats > 5]).mean() > 0.99 for f in fields), "missing MSLP"
     print(f"{y}-{m:02d}: fetched {len(times)} in {time.time()-clock:.0f}s", flush=True); clock = time.time()
     days = [md.daysBetweenDates([1900, 1, 1, 0, 0, 0], [t.year, t.month, t.day, t.hour, 0, 0]) for t in times]
     with mp.get_context("fork").Pool(os.cpu_count(), initializer=_init, initargs=(root,)) as pool:
