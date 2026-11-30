@@ -8,17 +8,35 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - run: pip install -q pyshp
       - run: |
-          mkdir -p out/sdb && cd out/sdb
-          B=https://www.ncei.noaa.gov/data/snowstorm-database
-          curl -sL "$B/archive/" -o idx.html
-          grep -o 'snowstorm-db_storm[^"<]*tar.gz' idx.html | sort -u > list.txt; wc -l list.txt; tail -5 list.txt
-          python3 -c "
-          import re;s=open('idx.html').read()
-          print(re.findall(r'snowstorm-db_storm-1_s2010122[^<]*</a>[^<]*', s)[:3])"
-          F=$(grep s2010122 list.txt | head -1); curl -sL "$B/archive/$F" -o one.tgz; ls -la one.tgz; tar tzvf one.tgz | head -20
-          curl -sL "$B/doc/snowstorm-db_shapefile-readme_c20130529.txt" -o readme.txt; head -80 readme.txt
-          rm -f idx.html
+          mkdir -p out/sdb tmp && cd tmp
+          B=https://www.ncei.noaa.gov/data/snowstorm-database/archive
+          curl -sL "$B/" | grep -o 'snowstorm-db_storm[^"<]*tar.gz' | sort -u > list.txt; wc -l list.txt
+          cat list.txt | xargs -P 12 -I{} sh -c 'curl -sL --retry 3 "'$B'/{}" -o "{}"'
+          ls *.tar.gz | wc -l
+          python3 - <<'PY'
+          import tarfile, glob, io, json, datetime as dt, shapefile, re
+          out=[]; bad=[]
+          for f in sorted(glob.glob('*.tar.gz')):
+              m=re.search(r'storm-(\d+)_s(\d{8})_e(\d{8})', f); n,a,b=m.groups()
+              try:
+                  t=tarfile.open(f); dbf=[x for x in t.getmembers() if x.name.lower().endswith('.dbf')][0]
+                  r=shapefile.Reader(dbf=io.BytesIO(t.extractfile(dbf).read()))
+                  fl=[x[0] for x in r.fields[1:]]; U={k.upper():i for i,k in enumerate(fl)}
+                  st=[]
+                  for rec in r.iterRecords():
+                      try: la=float(rec[U['LAT']]); lo=float(rec[U['LON']])
+                      except Exception: continue
+                      days=[float(rec[U[f'D{k}']] or 0) if f'D{k}' in U else 0 for k in range(1,11)]
+                      tot=float(rec[U['SNOWFALL']] or 0) if 'SNOWFALL' in U else sum(days)
+                      if tot>0: st.append([round(la,3),round(lo,3),round(tot,1)]+[round(x,1) for x in days])
+                  out.append(dict(n=int(n),a=a,b=b,st=st))
+              except Exception as e: bad.append((f,str(e)))
+          import gzip; json.dump(out, gzip.open('../out/sdb/snowstorm_db.json.gz','wt'))
+          print('storms',len(out),'bad',len(bad),bad[:5]); print('fields', fl)
+          PY
+          cd .. && rm -rf tmp && ls -la out/sdb
       - run: |
           git config --global user.name "probe-bot"; git config --global user.email "probe@users.noreply.github.com"
           git init -q o && cd o && git checkout -q --orphan storm-probe3-out && cp -r ../out . && git add -A && git commit -qm probe && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" storm-probe3-out
