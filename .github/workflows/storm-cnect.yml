@@ -1,0 +1,83 @@
+name: CNECT tracks (one-off)
+on:
+  push:
+    branches: [storm-cnect]
+    paths: [scripts/cnect/**, .github/workflows/storm-cnect.yml]
+permissions:
+  contents: write
+env:
+  CNECT_SHA: bb99bb8338a8a81eaec6fe91a03e96f7eafde5b6
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      months: ${{ steps.p.outputs.months }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - <<'PY' >> $GITHUB_OUTPUT
+          import json
+          c=json.load(open('scripts/cnect/run.json'))
+          y,m=map(int,c['start'].split('-')); y1,m1=map(int,c['end'].split('-')); L=[]
+          while (y,m)<=(y1,m1):
+              L.append(f"{y}-{m:02d}"); y,m=(y+(m==12), m%12+1)
+          print('months='+json.dumps(L))
+          PY
+  grid:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q xarray zarr gcsfs numpy scipy pandas netCDF4 pyproj
+      - run: python scripts/cnect/prep.py grid root
+      - uses: actions/upload-artifact@v4
+        with: { name: grid, path: root/ }
+  detect:
+    needs: [plan, grid]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        month: ${{ fromJson(needs.plan.outputs.months) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q xarray zarr gcsfs numpy scipy pandas netCDF4 pyproj
+      - run: git clone -q https://github.com/alexcrawford0927/cyclonetracking.git cn && git -C cn checkout -q $CNECT_SHA
+      - uses: actions/download-artifact@v4
+        with: { name: grid, path: root/ }
+      - run: |
+          M="${{ matrix.month }}"; LAST=$(python3 -c "import json;c=json.load(open('scripts/cnect/run.json'));print(c['last'] if c['end']=='$M' else '')")
+          PYTHONPATH="cn/Version 13_3 Scripts" python scripts/cnect/prep.py month root ${M%-*} ${M#*-} $LAST
+          rm -rf root/Projections
+      - uses: actions/upload-artifact@v4
+        with: { name: "m-${{ matrix.month }}", path: root/ }
+  track:
+    needs: detect
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy scipy pandas netCDF4
+      - run: git clone -q https://github.com/alexcrawford0927/cyclonetracking.git cn && git -C cn checkout -q $CNECT_SHA
+      - uses: actions/download-artifact@v4
+        with: { path: dl }
+      - run: |
+          mkdir -p root && for d in dl/*/; do cp -r "$d". root/; done
+          find root -maxdepth 4 | head -30
+          C=scripts/cnect/run.json
+          python scripts/cnect/track.py "cn/Version 13_3 Scripts" "$PWD/root" $(python3 -c "import json;c=json.load(open('$C'));print(c['start'],c['end'],c['last'])")
+      - run: |
+          OUT=$(python3 -c "import json;print(json.load(open('scripts/cnect/run.json'))['out'])")
+          mkdir -p out && cp -r root/CycloneTracking/tracking13_3E5R/BBox10/CSVSystem out/ && cp scripts/cnect/run.json out/
+          du -sh out
+          git config user.name "probe-bot"; git config user.email "probe@users.noreply.github.com"
+          git checkout -q --orphan "$OUT"; git rm -rf -q --cached . ; git add -f out; git commit -qm "CNECT run"; git push -q -f origin "$OUT"
