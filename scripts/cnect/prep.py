@@ -102,7 +102,8 @@ def month(root, y, m, last=None):
         raise err
     with cfu.ThreadPoolExecutor(16) as ex:
         fields = list(ex.map(get, times))
-    assert all(np.isfinite(f[lats > 5]).mean() > 0.99 for f in fields), "missing MSLP"
+    bad = [t.isoformat() for t, f in zip(times, fields) if np.isfinite(f[lats > 5]).mean() < 0.99]
+    assert not bad, f"missing MSLP at {bad[:10]} ({len(bad)} times)"
     print(f"{y}-{m:02d}: fetched {len(times)} in {time.time()-clock:.0f}s", flush=True); clock = time.time()
     days = [md.daysBetweenDates([1900, 1, 1, 0, 0, 0], [t.year, t.month, t.day, t.hour, 0, 0]) for t in times]
     with mp.get_context("fork").Pool(os.cpu_count(), initializer=_init, initargs=(root,)) as pool:

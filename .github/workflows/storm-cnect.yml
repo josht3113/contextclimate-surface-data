@@ -31,7 +31,7 @@ jobs:
               t=dt.datetime.fromisoformat(str(stop)[:19].replace(' ','T')) if stop else dt.datetime(2026,11,30)
               t=t.replace(minute=0,second=0); t-=dt.timedelta(hours=t.hour%3)
               v=ds['mean_sea_level_pressure']
-              while not np.isfinite(v.sel(time=np.datetime64(t), latitude=slice(60,20), longitude=slice(250,300)).values).all():
+              while np.isfinite(v.sel(time=np.datetime64(t), latitude=slice(90,0)).values).mean() < 0.999:
                   t-=dt.timedelta(hours=3)
               last=t.isoformat(); print('last', last, file=sys.stderr)
               if t.hour==21 and (t+dt.timedelta(hours=3)).day==1: last=''   # month complete
