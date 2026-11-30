@@ -1,0 +1,38 @@
+name: Storm census (one-off)
+on:
+  push:
+    branches: [storm-census]
+permissions:
+  contents: write
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        y0: [1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install xarray zarr gcsfs numpy scipy requests
+      - run: python scripts/storms_census.py --years ${{ matrix.y0 }} $(( ${{ matrix.y0 }} + 9 )) --out census
+      - uses: actions/upload-artifact@v4
+        with: { name: "census-${{ matrix.y0 }}", path: census/ }
+  collect:
+    needs: census
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: dl }
+      - run: |
+          mkdir -p census && cp dl/*/*.json.gz census/ && ls census | wc -l && du -sh census
+          git config user.name "probe-bot"; git config user.email "probe@users.noreply.github.com"
+          git checkout --orphan storm-census-out
+          git rm -rf --cached . >/dev/null
+          git add -f census
+          git commit -m "ERA5 storm census" -q
+          git push -f origin storm-census-out
