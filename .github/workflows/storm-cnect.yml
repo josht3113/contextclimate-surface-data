@@ -33,6 +33,11 @@ jobs:
               v=ds['mean_sea_level_pressure']
               while np.isfinite(v.sel(time=np.datetime64(t), latitude=slice(90,0)).values).mean() < 0.999:
                   t-=dt.timedelta(hours=3)
+              u=dt.datetime(t.year,t.month,1)                                  # first gap in the final month ends the run
+              while u<=t:
+                  if np.isfinite(v.sel(time=np.datetime64(u), latitude=slice(90,0)).values).mean() < 0.999:
+                      print('gap at', u, file=sys.stderr); t=u-dt.timedelta(hours=3); break
+                  u+=dt.timedelta(hours=3)
               last=t.isoformat(); print('last', last, file=sys.stderr)
               if t.hour==21 and (t+dt.timedelta(hours=3)).day==1: last=''   # month complete
               end=f"{t.year}-{t.month:02d}"
