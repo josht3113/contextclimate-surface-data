@@ -10,10 +10,7 @@ jobs:
     steps:
       - run: |
           mkdir -p out/r && cd out/r
-          B=https://www.ncei.noaa.gov/monitoring-content/snow-and-ice/rsi
-          for sct in overview societal-impacts historic-storms nesis faq; do for ext in .html .php "" /index.html; do curl -sfL "$B/$sct$ext" -o "$sct$ext.out" && echo "ok $sct$ext $(wc -c < $sct$ext.out)" && break; done; done
-          cat *.out | grep -o 'href="[^"]*"\|src="[^"]*"\|url: *"[^"]*"\|"[^" ]*\.\(json\|csv\|txt\|js\)"' | sort -u | head -80
-          for f in $(cat *.out | grep -o '"[^" ]*\.\(json\|csv\|txt\)"' | tr -d '"' | sort -u | head -20); do case $f in http*) u=$f;; /*) u=https://www.ncei.noaa.gov$f;; *) u=$B/$f;; esac; curl -sfL "$u" -o "dl_$(basename $f)" && echo "got $u $(wc -c < dl_$(basename $f))"; done
+          curl -sL https://www.ncei.noaa.gov/cmb-lib/js/spa-nav.js -o spa-nav.js; wc -c spa-nav.js
       - run: |
           git config --global user.name "probe-bot"; git config --global user.email "probe@users.noreply.github.com"
           git init -q o && cd o && git checkout -q --orphan storm-probe3-out && cp -r ../out . && git add -A && git commit -qm probe && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" storm-probe3-out
