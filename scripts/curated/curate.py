@@ -12,7 +12,8 @@ def IN(name): return os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i
 PUB = os.environ.get('CNECT_PUB', '/home/claude/cnect/out')
 RUN = sys.argv[1] if len(sys.argv) > 1 else None          # dir with out/CSVSystem
 OUT = sys.argv[2] if len(sys.argv) > 2 else '/tmp/curated.json'
-SPLIT = '202601'                                          # lysis month from which our run is used
+SPLIT = os.environ.get('CNECT_SPLIT', '202601')            # lysis month from which our run is used
+SITE_OUT = os.environ.get('SITE_OUT')
 P_MAX, BOMB_MIN = 980.0, 1.5
 SNOW_KM, PICK_KM = 1000, 800
 REG = {'northeast': (42.0, -74.5), 'ohio-valley': (38.5, -85.5), 'southeast': (34.0, -81.0), 'south': (33.0, -95.0),
@@ -287,11 +288,101 @@ def main():
                         rsi={k: v for k, v in reg.items()}, names=names, pmin=tr['pmin'], pnear=tr['pnear'], bnear=tr['bnear'],
                         bmax=tr['bmax'], tc=tr['tc_names'], ever_tc=tr['ever_tc'],
                         ev=[(e['a'].date().isoformat(), e['b'].date().isoformat()) for e in s['ev']]))
+    if SITE_OUT:
+        TCN = {}
+        for row in csv.DictReader(gzip.open(IN('ibtracs_slim.csv.gz'), 'rt')):
+            TCN.setdefault(row['SID'], row['NAME'].title() if row['NAME'] not in ('UNNAMED', 'NOT_NAMED') else 'Unnamed')
+        recs = site_records(sel, T, TCN); evs = site_events(miss)
+        last = max(p['t'] for tr in T if tr['src'] == 'run' for p in tr['prim']) if any(tr['src'] == 'run' for tr in T) else None
+        doc = {'v': 1, 'generated': dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'), 'through': last.isoformat() if last else None,
+               'split': SPLIT, 'storms': recs, 'events': evs}
+        with gzip.open(SITE_OUT, 'wt', compresslevel=9) as f: json.dump(doc, f, separators=(',', ':'))
+        print('site file', SITE_OUT, len(recs), 'storms', len(evs), 'events', os.path.getsize(SITE_OUT), 'bytes')
     out.sort(key=lambda o: o['t0'])
     json.dump([dict(a=e['a'].date().isoformat(), b=e['b'].date().isoformat(), name=e.get('name'), nesis=e.get('nesis'), regions=e['regions'], kind=e['kind'], **e.get('_diag', {})) for e in E], open(OUT.replace('.json', '_events.json'), 'w'))
     json.dump(out, open(OUT, 'w'))
     json.dump({k: [dict(p, t=p['t'].isoformat(), tc=None) for p in sel[k]['tr']['pts']] for k in sel}, open(OUT.replace('.json', '_pts.json'), 'w'))
     print('wrote', len(out))
+
+
+
+# ---------- site records ----------
+EPOCH = dt.datetime(1970, 1, 1)
+def H(t): return int((t - EPOCH).total_seconds() // 3600)
+
+
+class Track:
+    """Adapter so storms_build.analyse can turn a CNECT system track into a site record."""
+    def __init__(self, tr, tc_of):
+        prim = tr['prim']; self.pts = []
+        for i, p in enumerate(prim):
+            jump = 0
+            if i:
+                q = prim[i - 1]; dd = hav(q['la'], q['lo'], p['la'], p['lo'])
+                if dd > 450 or ((p['rg'] or p['sp'] or q['sp']) and dd > 250): jump = 1
+            self.pts.append([H(p['t']), p['la'], p['lo'], p['p'], jump, tc_of(p)])
+        # side pieces: secondary centres (type 2), linked time to time within 300 km
+        segs = []
+        by_t = collections.defaultdict(list)
+        for p in tr['pts']:
+            if p['ty'] == 2 and p['p']: by_t[p['t']].append(p)
+        for t in sorted(by_t):
+            for p in by_t[t]:
+                best = None
+                for sg in segs:
+                    a = sg[-1]
+                    if 0 < H(t) - a[0] <= 6:
+                        dd = hav(a[1], a[2], p['la'], p['lo'])
+                        if dd < 300 and (best is None or dd < best[0]): best = (dd, sg)
+                if best and best[1][-1][0] != H(t): best[1].append([H(t), p['la'], p['lo'], p['p']])
+                else: segs.append([[H(t), p['la'], p['lo'], p['p']]])
+        self.side = [sg for sg in segs if len(sg) >= 3]
+
+    def points(self): return self.pts
+    def side_points(self): return self.side
+
+
+def site_records(sel, T, TCN):
+    sb.trk.MIN_LIFE_H = 12                      # CNECT already requires 24 h for the system; its main centre can be shorter
+    out = []
+    for sid, s in sel.items():
+        tr = s['tr']
+        def tc_of(p): return p['tc'][2] if p.get('tc') else None
+        recs = sb.analyse([Track(tr, tc_of)], 10 ** 9, TCN)
+        if not recs: continue
+        r = recs[0]; r.pop('d', None); r.pop('dm', None)
+        r['id'] = 'c' + r['id']; r['src'] = 'c'
+        nes = max((e['nesis'] for e in s['ev'] if e.get('nesis') is not None), default=None)
+        if nes is not None: r['ne'] = [round(nes, 2), next((c for lim, c in sb.NESIS_CATS if nes >= lim), 1)]
+        reg = {}
+        for e in s['ev']:
+            for k, v in e['regions'].items():
+                if k not in reg or v[0] > reg[k][0]: reg[k] = v
+        if reg: r['rsi'] = {k: [round(v[0], 2), v[1]] for k, v in sorted(reg.items(), key=lambda kv: -kv[1][0])}
+        names = [e['name'] for e in s['ev'] if e.get('name')]
+        if names: r['nm'] = names[0]
+        elif reg: r['nm'] = f"{REG_NAME[max(reg, key=lambda k: reg[k][0])]} snowstorm"
+        r['w'] = ''.join(c for c, k in (('n', 'nesis'), ('r', 'rsi'), ('h', 'pick'), ('p', 'p'), ('b', 'bomb')) if k in s['why'])
+        if tr['ever_tc']: r['pt'] = 1
+        if tr['pnear'] is not None: r['pu'] = int(round(tr['pnear']))
+        out.append(r)
+    out.sort(key=lambda r: r['t'])
+    return out
+
+
+def site_events(miss):
+    ev = []
+    for e in miss:
+        if e['kind'] != 'snow': continue
+        r = dict(a=e['a'].date().isoformat(), b=e['b'].date().isoformat())
+        if e.get('name'): r['nm'] = e['name']
+        if e.get('nesis') is not None: r['ne'] = [round(e['nesis'], 2), next((c for lim, c in sb.NESIS_CATS if e['nesis'] >= lim), 1)]
+        if e['regions']:
+            r['rsi'] = {k: [round(v[0], 2), v[1]] for k, v in sorted(e['regions'].items(), key=lambda kv: -kv[1][0])}
+            if 'nm' not in r: r['nm'] = f"{REG_NAME[next(iter(r['rsi']))]} snowstorm"
+        if e.get('_days'): r['sn'] = [[x[0], x[1], x[2]] for x in e['_days']]
+        ev.append(r)
+    return ev
 
 
 if __name__ == '__main__':
