@@ -9,9 +9,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          mkdir -p out/r && cd out/r
-          for sct in societal-impacts historic-storms nesis; do curl -sL "https://www.ncei.noaa.gov/access/monitoring/rsi/section/$sct" -o "$sct.html"; echo "$sct $(wc -c < $sct.html)"; done
-          grep -oh 'href="[^"]*"' *.html | sort -u | grep -iv "javascript" | head -40
+          mkdir -p out/ib && cd out/ib
+          B=https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv
+          for f in ibtracs.NA.list.v04r01.csv ibtracs.EP.list.v04r01.csv ibtracs.last3years.list.v04r01.csv; do curl -sL "$B/$f" -o $f; ls -la $f; done
+          python3 - <<'PY'
+          import csv, gzip
+          keep=['SID','SEASON','BASIN','NAME','ISO_TIME','NATURE','LAT','LON','USA_STATUS','USA_PRES','WMO_PRES']
+          seen=set(); out=gzip.open('ibtracs_slim.csv.gz','wt'); w=csv.writer(out); w.writerow(keep); n=0
+          for f in ['ibtracs.NA.list.v04r01.csv','ibtracs.EP.list.v04r01.csv','ibtracs.last3years.list.v04r01.csv']:
+              r=csv.reader(open(f)); h=next(r); next(r); ix=[h.index(k) for k in keep]
+              for row in r:
+                  v=[row[i] for i in ix]
+                  if v[1].isdigit() and int(v[1])>=1940 and v[2] in ('NA','EP') and (v[0],v[4]) not in seen:
+                      seen.add((v[0],v[4])); w.writerow(v); n+=1
+          out.close(); print('rows',n)
+          PY
+          rm -f *.csv; ls -la
       - run: |
           git config --global user.name "probe-bot"; git config --global user.email "probe@users.noreply.github.com"
           git init -q o && cd o && git checkout -q --orphan storm-probe3-out && cp -r ../out . && git add -A && git commit -qm probe && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" storm-probe3-out
