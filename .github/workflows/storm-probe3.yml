@@ -10,7 +10,10 @@ jobs:
     steps:
       - run: |
           mkdir -p out/r && cd out/r
-          curl -sL https://www.ncei.noaa.gov/cmb-lib/js/spa-nav.js -o spa-nav.js; wc -c spa-nav.js
+          curl -sL https://www.ncei.noaa.gov/access/monitoring/rsi/ -o page.html
+          python3 -c "s=open('page.html').read(); i=s.find('function getLocation'); print(s[i:i+800])"
+          B=https://www.ncei.noaa.gov/monitoring-content/snow-and-ice/rsi
+          for u in "$B/overview.html" "$B/historic-storms.html" "$B/societal-impacts.html" "$B/nesis.html" "$B/historic-storms" "$B/societal-impacts" "$B/?section=societal-impacts"; do echo "$u $(curl -s -o /dev/null -w '%{http_code} %{size_download}' "$u")"; done
       - run: |
           git config --global user.name "probe-bot"; git config --global user.email "probe@users.noreply.github.com"
           git init -q o && cd o && git checkout -q --orphan storm-probe3-out && cp -r ../out . && git add -A && git commit -qm probe && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" storm-probe3-out
