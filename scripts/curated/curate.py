@@ -319,7 +319,8 @@ class Track:
             jump = 0
             if i:
                 q = prim[i - 1]; dd = hav(q['la'], q['lo'], p['la'], p['lo'])
-                if dd > 450 or ((p['rg'] or p['sp'] or q['sp']) and dd > 250): jump = 1
+                gap = (p['t'] - q['t']).total_seconds() / 3600
+                if dd > 150 * gap: jump = 1                # faster than CNECT lets one centre move: a switch of centres
             self.pts.append([H(p['t']), p['la'], p['lo'], p['p'], jump, tc_of(p)])
         # side pieces: secondary centres (type 2), linked time to time within 300 km
         segs = []
@@ -342,11 +343,31 @@ class Track:
     def side_points(self): return self.side
 
 
+DOM = (15.0, 72.0, -170.0, -45.0)                   # map domain: tracks are cut to their stretch inside it
+
+
+def trim(tr):
+    """Copy of tr cut to the contiguous in-domain stretch of its main path that holds its lowest
+    point near the lower 48 (else its lowest in-domain point)."""
+    pr = tr['prim']
+    ins = [DOM[0] <= p['la'] <= DOM[1] and DOM[2] <= p['lo'] <= DOM[3] for p in pr]
+    near = [i for i, p in enumerate(pr) if ins[i] and sb.us48(p['la'], p['lo'])]
+    cand = near or [i for i in range(len(pr)) if ins[i]]
+    if not cand: return None
+    k = min(cand, key=lambda i: pr[i]['p'])
+    a = k; b = k
+    while a > 0 and ins[a - 1]: a -= 1
+    while b + 1 < len(pr) and ins[b + 1]: b += 1
+    t0, t1 = pr[a]['t'], pr[b]['t']
+    return dict(tr, prim=pr[a:b + 1], pts=[p for p in tr['pts'] if t0 <= p['t'] <= t1])
+
+
 def site_records(sel, T, TCN):
     sb.trk.MIN_LIFE_H = 12                      # CNECT already requires 24 h for the system; its main centre can be shorter
     out = []
     for sid, s in sel.items():
-        tr = s['tr']
+        tr = trim(s['tr'])
+        if tr is None or len(tr['prim']) < 2: continue
         def tc_of(p): return p['tc'][2] if p.get('tc') else None
         recs = sb.analyse([Track(tr, tc_of)], 10 ** 9, TCN)
         if not recs: continue
