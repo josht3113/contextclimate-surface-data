@@ -39,7 +39,7 @@ def hav(la1, lo1, la2, lo2):
 def grid(root):
     import pyproj, netCDF4
     c = (np.arange(N) - (N - 1) / 2) * S
-    X, Y = np.meshgrid(c, -c)                              # row 0 = top (+y), as C02
+    X, Y = np.meshgrid(c, c)                               # row order as the published CSVs (row 561 = 33.8N 146.9E)
     tr = pyproj.Transformer.from_crs("EPSG:6931", "EPSG:4326", always_xy=True)
     lon, lat = tr.transform(X, Y)
     xd = np.empty_like(lat); yd = np.empty_like(lat)
