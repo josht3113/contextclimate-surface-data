@@ -9,13 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          mkdir -p out && cd out
-          curl -sL https://www.ncei.noaa.gov/data/snowstorm/ -o snowstorm_index.html
-          curl -sL https://www.ncei.noaa.gov/data/snowstorm-database/ -o snowdb_index.html
-          for u in $(grep -o 'href="[^"]*"' snowstorm_index.html | cut -d'"' -f2 | grep -v '^\?\|^/' ); do echo "$u"; done | tee files.txt
-          mkdir -p ss; for u in $(cat files.txt); do case "$u" in */) curl -sL "https://www.ncei.noaa.gov/data/snowstorm/$u" -o "ss/${u%/}_index.html";; *) curl -sL "https://www.ncei.noaa.gov/data/snowstorm/$u" -o "ss/$u";; esac; done
-          ls -la ss
-          for f in ss/*_index.html; do echo "== $f"; grep -o 'href="[^"]*"' "$f" | cut -d'"' -f2 | grep -v '^\?\|^/' | head -40; done
+          mkdir -p out/p && cd out
+          B=https://www.ncei.noaa.gov
+          for u in /access/monitoring/rsi/ /access/monitoring/rsi/nesis /data/snowstorm-database/archive/ /data/snowstorm-database/doc/ /data/snowstorm-database/documentation/ ; do f=p/$(echo $u | tr '/' '_').html; curl -sL "$B$u" -o "$f"; echo "== $u $(wc -c < $f)"; grep -o 'href="[^"]*"\|src="[^"]*"' "$f" | cut -d'"' -f2 | grep -iv 'css\|\.png\|\.svg\|gov/$' | sort -u | head -60; done
+          grep -oh '"[^"]*\(json\|csv\|txt\|xlsx\)[^"]*"' p/*.html | sort -u | head -40
       - run: |
           git config --global user.name "probe-bot"; git config --global user.email "probe@users.noreply.github.com"
           git init -q o && cd o && git checkout -q --orphan storm-probe3-out && cp -r ../out . && git add -A && git commit -qm probe && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" storm-probe3-out
