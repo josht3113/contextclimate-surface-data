@@ -5,6 +5,7 @@ If the last month is partial (LAST iso time), still-active tracks are exported t
 import os, re, sys, subprocess, datetime as dt
 
 CN, ROOT, START, END = sys.argv[1:5]
+CN = os.path.abspath(CN); ROOT = os.path.abspath(ROOT)
 LAST = sys.argv[5] if len(sys.argv) > 5 else None
 VER = "13_3E5R"
 
