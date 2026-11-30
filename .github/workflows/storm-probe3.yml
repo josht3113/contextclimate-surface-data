@@ -22,7 +22,7 @@ jobs:
               m=re.search(r'storm-(\d+)_s(\d{8})_e(\d{8})', f); n,a,b=m.groups()
               try:
                   t=tarfile.open(f); dbf=[x for x in t.getmembers() if x.name.lower().endswith('.dbf')][0]
-                  r=shapefile.Reader(dbf=io.BytesIO(t.extractfile(dbf).read()))
+                  r=shapefile.Reader(dbf=io.BytesIO(t.extractfile(dbf).read()), encoding='latin-1')
                   fl=[x[0] for x in r.fields[1:]]; U={k.upper():i for i,k in enumerate(fl)}
                   st=[]
                   for rec in r.iterRecords():
