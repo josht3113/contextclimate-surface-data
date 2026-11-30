@@ -9,22 +9,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          mkdir -p out/ib && cd out/ib
-          B=https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv
-          for f in ibtracs.NA.list.v04r01.csv ibtracs.EP.list.v04r01.csv ibtracs.last3years.list.v04r01.csv; do curl -sL "$B/$f" -o $f; ls -la $f; done
-          python3 - <<'PY'
-          import csv, gzip
-          keep=['SID','SEASON','BASIN','NAME','ISO_TIME','NATURE','LAT','LON','USA_STATUS','USA_PRES','WMO_PRES']
-          seen=set(); out=gzip.open('ibtracs_slim.csv.gz','wt'); w=csv.writer(out); w.writerow(keep); n=0
-          for f in ['ibtracs.NA.list.v04r01.csv','ibtracs.EP.list.v04r01.csv','ibtracs.last3years.list.v04r01.csv']:
-              r=csv.reader(open(f)); h=next(r); next(r); ix=[h.index(k) for k in keep]
-              for row in r:
-                  v=[row[i] for i in ix]
-                  if v[1].isdigit() and int(v[1])>=1940 and v[2] in ('NA','EP') and (v[0],v[4]) not in seen:
-                      seen.add((v[0],v[4])); w.writerow(v); n+=1
-          out.close(); print('rows',n)
-          PY
-          rm -f *.csv; ls -la
+          mkdir -p out/sdb && cd out/sdb
+          B=https://www.ncei.noaa.gov/data/snowstorm-database
+          curl -sL "$B/archive/" -o idx.html
+          grep -o 'snowstorm-db_storm[^"<]*tar.gz' idx.html | sort -u > list.txt; wc -l list.txt; tail -5 list.txt
+          python3 -c "
+          import re;s=open('idx.html').read()
+          print(re.findall(r'snowstorm-db_storm-1_s2010122[^<]*</a>[^<]*', s)[:3])"
+          F=$(grep s2010122 list.txt | head -1); curl -sL "$B/archive/$F" -o one.tgz; ls -la one.tgz; tar tzvf one.tgz | head -20
+          curl -sL "$B/doc/snowstorm-db_shapefile-readme_c20130529.txt" -o readme.txt; head -80 readme.txt
+          rm -f idx.html
       - run: |
           git config --global user.name "probe-bot"; git config --global user.email "probe@users.noreply.github.com"
           git init -q o && cd o && git checkout -q --orphan storm-probe3-out && cp -r ../out . && git add -A && git commit -qm probe && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" storm-probe3-out
