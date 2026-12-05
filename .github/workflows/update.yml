@@ -59,6 +59,7 @@ jobs:
       - name: Add site files
         run: |
           cp site/index.html data/site/index.html
+          cp static/water-vapor.json data/site/water-vapor.json 2>/dev/null || true
           touch data/site/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3
