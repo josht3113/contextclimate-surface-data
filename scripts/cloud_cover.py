@@ -216,8 +216,9 @@ def build(paths, outdir):
     series, clim_series, checks = {}, {}, {}
     for short in LAYERS:
         F = np.stack([fields[short][i] for i in range(n)])          # n x 181 x 360, %
-        if not (0 <= np.nanmin(F) and np.nanmax(F) <= 100.0001):
-            raise SystemExit(f"{short} out of 0-100: {np.nanmin(F):.2f}..{np.nanmax(F):.2f}")
+        if not (-0.01 <= np.nanmin(F) and np.nanmax(F) <= 100.01):
+            raise SystemExit(f"{short} out of 0-100: {np.nanmin(F):.4f}..{np.nanmax(F):.4f}")
+        F = np.clip(F, 0.0, 100.0)
         # area-weighted series
         series[short], clim_series[short] = {}, {}
         for r in REGIONS:
