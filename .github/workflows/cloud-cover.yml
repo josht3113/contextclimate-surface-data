@@ -1,0 +1,50 @@
+name: Cloud cover (monthly)
+
+# ERA5 monthly total / low / mid / high cloud cover, 1979 to the latest month,
+# for the ContextClimate Global Cloud Cover tool (static/cloud/, published at the
+# site root by update.yml). ERA5 monthly means post about five days after the month.
+on:
+  schedule:
+    - cron: "17 8 8 * *"
+  workflow_dispatch:
+  push:
+    branches: [cloud-cover]
+    paths: [.github/workflows/cloud-cover.yml, scripts/cloud_cover.py]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: cloud-cover
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q "cdsapi>=0.7.4" xarray netCDF4 numpy
+      - name: Build
+        env:
+          CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+        run: python scripts/cloud_cover.py --out static/cloud
+      - name: Commit and rebuild the site files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add static/cloud
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -qm "cloud cover: through $(python -c "import json;print(json.load(open('static/cloud/cloud-cover.json'))['end'])")"
+          B="${GITHUB_REF_NAME}"
+          git pull -q --rebase origin "$B" && git push -q origin "HEAD:$B"
+          if [ "$B" = "main" ]; then gh workflow run update.yml --ref main; fi
+      - name: Keepalive
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/cloud-cover.yml/enable" || true
