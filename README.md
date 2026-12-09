@@ -80,3 +80,22 @@ Bulletin months are kept in the Actions cache and fetched again from the IEM arc
 ## One-time setup
 
 Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+
+## US Sunshine Map (`sun/`)
+
+GOES-19 % of clear sky and clear time for the lower 48 and 360 roster stations, rebuilt every hour
+by `scripts/sunshine.py` (step "Sunshine" in `update.yml`) from NOAA's full-disk surface shortwave
+radiation (`ABI-L2-DSRF`) and clear sky mask (`ABI-L2-ACMF`), 2 km, every 10 minutes, on AWS.
+
+- `sun/index.json` — latest day, open days, last scan, grid layout, frame times, stations.
+- `sun/d/YYYY-MM-DD.bin.gz` — 0.05° grid (1170 × 512, rows south→north from 24°N, columns from 125°W):
+  uint8 planes % of clear sky × 2, clear time × 250, coverage × 250 (both fields); 255 = none. Last 100 days.
+- `sun/td/YYYY-MM-DD.bin.gz` — 0.1° month and season to date (same scaling).
+- `sun/frames/YYYY-MM-DD.bin.gz` — 0.1° instantaneous % of clear sky every 20 min, last 3 days.
+- `sun/intraday/YYYY-MM-DD.json` — per-station 10-minute sunlight and clear sky, last 3 days.
+- `sun/stations.json`, `sun/normals.json` — station values (last 120 days) and NSRDB 1998–2024 normals.
+
+Clear sky: Ineichen–Perez with the Linke turbidity climatology (`static/sun/linke-us.npz`, the US
+slice of pvlib's file), scaled per station to the NSRDB clear sky of the ContextClimate Solar Output
+baselines. Past days: workflow **Sunshine backfill** (parallel chunks → Actions cache `sun-bf-<run>`,
+merged by the next hourly run).
