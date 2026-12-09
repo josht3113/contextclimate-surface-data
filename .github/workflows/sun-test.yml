@@ -16,10 +16,11 @@ jobs:
       - run: pip install numpy netCDF4 pvlib pandas
       - name: Backfill two days
         run: |
+          set -o pipefail
           D1=$(date -u -d '3 days ago' +%F); D2=$(date -u -d '2 days ago' +%F)
           /usr/bin/time -v python scripts/sunshine.py --data bf --backfill $D1 $D2 --no-publish --max-scans 100000 --max-minutes 80 2>&1 | tail -40
       - name: Hourly mode (yesterday + today) with merge
-        run: /usr/bin/time -v python scripts/sunshine.py --data data --merge bf --max-scans 400 --max-minutes 40 2>&1 | tail -40
+        run: set -o pipefail; /usr/bin/time -v python scripts/sunshine.py --data data --merge bf --max-scans 400 --max-minutes 40 2>&1 | tail -40
       - name: Validate
         run: mkdir -p probe/sun-out && python probe/sun_validate.py
       - name: Commit outputs

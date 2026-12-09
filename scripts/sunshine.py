@@ -273,9 +273,16 @@ class Reader:
         self.maps = {}
         self.stations = stations
 
-    def read(self, key, var):
+    @staticmethod
+    def fetch(key):
+        """Download only (safe in threads)."""
+        return get(f"{BUCKET}/{key}")
+
+    def read(self, key, var, b=None):
+        """Decode (netCDF4/HDF5 is not thread-safe: call from one thread)."""
         import netCDF4
-        b = get(f"{BUCKET}/{key}")
+        if b is None:
+            b = self.fetch(key)
         if b is None:
             return None
         ds = netCDF4.Dataset("mem.nc", memory=b)
@@ -504,7 +511,7 @@ def derive(d, kind, obj, S, base, cal, ids, sdir, out, bver, grids=True):
         if b["ct"] and b["ct"][sl] is not None:
             cn[i] = b["ct"][sl]
     res = {"stamp": np.array(stamp), "sK": sK, "sCT": sCT, "compK": compK, "compC": compC, "g": g, "p": p, "kn": kn, "cn": cn,
-           "sEc": Ecs, "sNday": ndays, "hasgrid": np.array(grids)}
+           "sEc": Ecs, "sNday": ndays, "e": Ecs * svals, "hasgrid": np.array(grids)}
     if grids:
         K = R * h / sgrid
         blob = u8(K, 200).tobytes() + u8(CT, 250).tobytes() + u8(np.clip(covK, 0, 1), 250).tobytes() + u8(np.clip(covC, 0, 1), 250).tobytes()
@@ -556,7 +563,7 @@ def publish(sdir, site, S, ref, cal, open_days, closed, now_ts):
 
     # station day arrays over the span
     nd = len(span)
-    A = {f: np.full((nd, nst), np.nan) for f in ("k", "c", "g", "p", "kn", "cn", "wk", "wc")}
+    A = {f: np.full((nd, nst), np.nan) for f in ("k", "c", "e", "p", "kn", "cn", "wk", "wc")}
     CK = np.zeros((nd, nst), bool); CC = np.zeros((nd, nst), bool)
     for j, d in enumerate(span):
         v = DV.get(d)
@@ -564,7 +571,7 @@ def publish(sdir, site, S, ref, cal, open_days, closed, now_ts):
             _, tl_s, _ = S.tl(d)
             A["wk"][j], A["wc"][j] = sc.daily_clear(d, S.slat, S.slon, S.salt, tl_s)
             continue
-        A["k"][j], A["c"][j], A["g"][j], A["p"][j], A["kn"][j], A["cn"][j] = v["sK"], v["sCT"], v["g"], v["p"], v["kn"], v["cn"]
+        A["k"][j], A["c"][j], A["e"][j], A["p"][j], A["kn"][j], A["cn"][j] = v["sK"], v["sCT"], v["e"], v["p"], v["kn"], v["cn"]
         A["wk"][j], A["wc"][j] = v["sEc"], v["sNday"]
         CK[j], CC[j] = v["compK"] & np.isfinite(v["sK"]), v["compC"] & np.isfinite(v["sCT"])
     # normal arrays per station (366 slots): mean GHI, clear-sky, clear time
@@ -591,7 +598,7 @@ def publish(sdir, site, S, ref, cal, open_days, closed, now_ts):
     rows = {}
     for d in pub_days:
         j = pos[d]
-        r = {f: A[f][j] for f in ("k", "c", "g", "p", "kn", "cn")}
+        r = {f: A[f][j] for f in ("k", "c", "e", "p", "kn", "cn")}
         r["q"] = CK[j].astype(int) | (CC[j].astype(int) << 1)
         for tag, start in (("m", date(d.year, d.month, 1)), ("s", season_start(d))):
             j0 = pos[start]; n_exp = j - j0 + 1
@@ -675,7 +682,7 @@ def publish(sdir, site, S, ref, cal, open_days, closed, now_ts):
     # stations.json
     def enc(a, scale):
         return [None if not np.isfinite(x) else int(round(x * scale)) for x in a]
-    fields = [("k", 1000), ("c", 1000), ("g", 10), ("p", 10), ("kn", 1000), ("cn", 1000),
+    fields = [("k", 1000), ("c", 1000), ("e", 10), ("p", 10), ("kn", 1000), ("cn", 1000),
               ("mk", 1000), ("mc", 1000), ("mkn", 1000), ("mcn", 1000), ("sk", 1000), ("sc", 1000), ("skn", 1000), ("scn", 1000)]
     have = [d for d in pub_days if d in recs]
     V = {f: [[None] * len(have) for _ in range(nst)] for f, _ in fields}
@@ -782,13 +789,14 @@ def run(a):
                     k, var = pending.pop(0)
                     if not any_daylight(scan_time(k) + 300):
                         (od.done_dsr if var == "DSR" else od.done_acm).add(scan_id(k)); continue
-                    futs[ex.submit(rd.read, k, var)] = (k, var)
+                    futs[ex.submit(rd.fetch, k)] = (k, var)
             submit()
             while futs:
                 fut = next(iter(futs))
                 k, var = futs.pop(fut)
                 try:
-                    r = fut.result()
+                    b = fut.result()
+                    r = rd.read(k, var, b) if b is not None else None
                 except Exception as e:
                     log(f"  {k.split('/')[-1]}: {e}"); r = None; budget -= 1
                 if r is not None:
