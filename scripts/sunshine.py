@@ -45,6 +45,9 @@ INTRADAY_DAYS = 3
 COMPLETE_K, COMPLETE_C = 0.90, 0.85   # coverage needed for a complete day
 SEASON_START = {12: 12, 1: 12, 2: 12, 3: 3, 4: 3, 5: 3, 6: 6, 7: 6, 8: 6, 9: 9, 10: 9, 11: 9}
 NX2, NY2 = sc.NX // 2, sc.NY // 2
+# Interim clear-sky scale (NSRDB clear sky ÷ Ineichen, by month) where no station NSRDB curve is near:
+# Islip's 1998–2007 NSRDB cache. Replaced station by station as the NSRDB backfill publishes curves.
+INTERIM_S = [1.072, 1.061, 1.056, 1.026, 1.029, 1.028, 1.019, 1.031, 1.041, 1.052, 1.076, 1.086]
 
 
 def log(*a):
@@ -150,32 +153,31 @@ class Ref:
         return self._cached("calibration.json", SITE_RAW + "data/solar-ground/calibration.json", parse) or [1.0] * 12
 
     def baselines(self, ids):
-        """→ {id: {"mean": [366], "clr": [366], "q": {...}, "ct": [366] | None}} for published stations."""
+        """→ {id: {"clr": [366], "q": {...} | None, "ct": [366] | None}}: full NSRDB baselines, or a provisional
+        clear-sky curve (q = None) for stations whose backfill is not complete yet."""
         bdir = self.dir / "base"; bdir.mkdir(exist_ok=True)
         stamp = self.dir / "base.stamp"
         if not stamp.exists() or time.time() - stamp.stat().st_mtime > self.refresh_h * 3600:
             def one(i):
-                try:
-                    b = get(SITE_RAW + f"data/solar-ground/{i}.json", timeout=60, tries=2)
-                except Exception:
-                    return
-                if b is None:
-                    return
-                try:
-                    j = json.loads(b)
-                    if len(j["doy"]["mean"]) == 366:
-                        (bdir / f"{i}.json").write_bytes(b)
-                except Exception:
-                    pass
+                for sub, name, ok in (("", f"{i}.json", lambda j: len(j["doy"]["mean"]) == 366),
+                                      ("clr/", f"{i}.clr.json", lambda j: len(j["clr"]) == 366)):
+                    try:
+                        b = get(SITE_RAW + f"data/solar-ground/{sub}{i}.json", timeout=60, tries=2)
+                        if b is not None and ok(json.loads(b)):
+                            (bdir / name).write_bytes(b)
+                    except Exception:
+                        pass
             with ThreadPoolExecutor(8) as ex:
                 list(ex.map(one, ids))
             stamp.write_text(datetime.now(timezone.utc).isoformat())
         out = {}
         for i in ids:
-            p = bdir / f"{i}.json"
+            p, pc = bdir / f"{i}.json", bdir / f"{i}.clr.json"
             if p.exists():
                 j = json.loads(p.read_text())
                 out[i] = {"q": j["doy"], "clr": j["clr"], "ct": (j.get("ct") or {}).get("mean")}
+            elif pc.exists():
+                out[i] = {"q": None, "clr": json.loads(pc.read_text())["clr"], "ct": None}
         return out
 
 
@@ -411,7 +413,8 @@ def coarse_s(S, d, base, tl_s):
     """Station clear-sky scale for the date and the smooth grid field (0.05°)."""
     Ecs, _ = sc.daily_clear(d, S.slat, S.slon, S.salt, tl_s)
     sl = slot366(d)
-    svals, la, lo = np.ones(len(S.stations)), [], []
+    s0 = INTERIM_S[d.month - 1]
+    svals, la, lo = np.full(len(S.stations), s0), [], []
     for i, s in enumerate(S.stations):
         b = base.get(s["id"])
         if b and b["clr"][sl] and Ecs[i] > 1:
@@ -424,7 +427,7 @@ def coarse_s(S, d, base, tl_s):
     cla = np.arange(sc.LAT0 - 0.25, sc.LAT0 + sc.NY * sc.RES + 0.5, 0.5)
     clo = np.arange(sc.LON0 - 0.25, sc.LON0 + sc.NX * sc.RES + 0.5, 0.5)
     CLA, CLO = np.meshgrid(cla, clo, indexing="ij")
-    f = sc.gauss_field(S.slat[m], S.slon[m], svals[m], CLA, CLO)
+    f = sc.gauss_field(S.slat[m], S.slon[m], svals[m], CLA, CLO, default=s0)
     yi = np.interp(sc.LATS, cla, np.arange(len(cla))); xi = np.interp(sc.LONS, clo, np.arange(len(clo)))
     y0 = np.floor(yi).astype(int); x0 = np.floor(xi).astype(int)
     y1 = np.minimum(y0 + 1, len(cla) - 1); x1 = np.minimum(x0 + 1, len(clo) - 1)
@@ -504,9 +507,9 @@ def derive(d, kind, obj, S, base, cal, ids, sdir, out, bver, grids=True):
         clr = b["clr"][sl]
         if clr and np.isfinite(sK[i]):
             g[i] = sK[i] * clr
-            if compK[i]:
+            if compK[i] and b["q"]:
                 v = pct_rank(b["q"], sl, g[i]); p[i] = np.nan if v is None else v
-        if clr and b["q"]["mean"][sl] is not None:
+        if clr and b["q"] and b["q"]["mean"][sl] is not None:
             kn[i] = b["q"]["mean"][sl] / clr
         if b["ct"] and b["ct"][sl] is not None:
             cn[i] = b["ct"][sl]
@@ -533,7 +536,7 @@ def publish(sdir, site, S, ref, cal, open_days, closed, now_ts):
     ids = [s["id"] for s in S.stations]
     nst = len(ids)
     base = ref.baselines(ids)
-    bver = hashlib.md5(json.dumps(sorted((k, v["clr"][100], v["q"]["mean"][100], (v["ct"] or [None] * 366)[100]) for k, v in base.items())).encode()).hexdigest()[:10]
+    bver = hashlib.md5(json.dumps(sorted((k, v["clr"][100], v["clr"][300], (v["q"] or {"mean": [None] * 366})["mean"][100], (v["ct"] or [None] * 366)[100]) for k, v in base.items())).encode()).hexdigest()[:10]
 
     recs = {}
     for p in sorted((sdir / "days").glob("*.stn.npz")) if (sdir / "days").exists() else []:
@@ -578,7 +581,7 @@ def publish(sdir, site, S, ref, cal, open_days, closed, now_ts):
     NM = np.full((nst, 366), np.nan); NC = np.full((nst, 366), np.nan); NT = np.full((nst, 366), np.nan)
     for i, sid in enumerate(ids):
         b = base.get(sid)
-        if b:
+        if b and b["q"]:
             NM[i] = [np.nan if x is None else x for x in b["q"]["mean"]]
             NC[i] = [np.nan if not x else x for x in b["clr"]]
             if b["ct"]:
@@ -698,7 +701,7 @@ def publish(sdir, site, S, ref, cal, open_days, closed, now_ts):
     (out / "stations.json").write_text(json.dumps({"days": [d.isoformat() for d in have], "scale": dict(fields), "v": V}, separators=(",", ":")))
     norm = {}
     for i, sid in enumerate(ids):
-        if sid in base:
+        if sid in base and base[sid]["q"]:
             with np.errstate(invalid="ignore", divide="ignore"):
                 norm[sid] = [enc(NM[i] / NC[i], 1000), enc(NT[i], 1000)]
     (out / "normals.json").write_text(json.dumps({"years": [1998, 2024], "src": "NSRDB GOES PSM v4 (National Laboratory of the Rockies), pooled ±7 days", "n": norm}, separators=(",", ":")))
@@ -712,7 +715,7 @@ def publish(sdir, site, S, ref, cal, open_days, closed, now_ts):
                  "planes": ["pct_clear_x2", "clear_time_x250", "cov_k_x250", "cov_c_x250"]},
         "td": {"res": 0.1, "nx": NX2, "ny": NY2, "planes": ["month_pct_x2", "month_ct_x250", "season_pct_x2", "season_ct_x250"]},
         "day_utc_h": sc.DAY_UTC_H, "complete": [COMPLETE_K, COMPLETE_C],
-        "harmonize": cal, "normals": len(base),
+        "harmonize": cal, "normals": sum(1 for v in base.values() if v["q"]), "clear_ref": len(base),
         "stations": [{"id": s["id"], "name": s["name"], "st": s["st"], "lat": s["lat"], "lon": s["lon"], "tz": s["tz"]} for s in S.stations],
         "src": "NOAA GOES-19 ABI L2 surface shortwave (DSR) and clear sky mask (ACM), full disk, NOAA Open Data on AWS",
     }
@@ -764,6 +767,11 @@ def run(a):
         today = day_of(now)
         targets = [today - timedelta(days=1), today]
         until = now
+    if a.merge:
+        for p in Path(a.merge).glob("**/sun/days/*.npz"):
+            q = sdir / "days" / p.name
+            if not q.exists():
+                q.parent.mkdir(parents=True, exist_ok=True); q.write_bytes(p.read_bytes()); log(f"merged {p.name}")
     nst = len(stations)
     budget = a.max_scans
     t_start = time.time()
@@ -825,11 +833,6 @@ def run(a):
         for p in (sdir / "days").glob("*.npz"):
             if date.fromisoformat(p.name.split(".")[0]) < date.today() - timedelta(days=KEEP_STN_DAYS):
                 p.unlink()
-    if a.merge:
-        for p in Path(a.merge).glob("**/sun/days/*.npz"):
-            q = sdir / "days" / p.name
-            if not q.exists():
-                q.parent.mkdir(parents=True, exist_ok=True); q.write_bytes(p.read_bytes()); log(f"merged {p.name}")
     if not a.no_publish:
         publish(sdir, site, S, ref, cal, open_days, closed, now)
     log(f"done in {time.time() - t_start:.0f} s")

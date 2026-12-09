@@ -1,7 +1,14 @@
 """Independent check of the sunshine pipeline's station values (temporary).
 Reference: Open-Meteo GOES-19 native 10-min instant irradiance ÷ pvlib Ineichen clear sky,
 and Open-Meteo hourly means summed the Solar Output way; METAR sky cover for clear time."""
-import json, sys, urllib.request, numpy as np, pandas as pd, pvlib, glob, os, csv, io
+import json, sys, urllib.request, numpy as np, pandas as pd, pvlib, glob, os, csv, io, time
+def fetch(u, tries=5):
+    for k in range(tries):
+        try:
+            return urllib.request.urlopen(u, timeout=60).read()
+        except Exception as e:
+            err = e; time.sleep(5 * (k + 1))
+    raise err
 from datetime import date, datetime, timedelta, timezone
 days = sorted({os.path.basename(p).split(".")[0] for p in glob.glob("bf/sun/days/*.stn.npz")})
 ST = {"KISP": (40.7939, -73.1017), "KDEN": (39.8466, -104.6562), "KPHX": (33.4343, -112.0116), "KSEA": (47.4447, -122.3144),
@@ -15,9 +22,12 @@ for d in days:
         i = ids.index(sid)
         u = (f"https://satellite-api.open-meteo.com/v1/archive?latitude={la}&longitude={lo}&start_date={d}&end_date={(t1.date()).isoformat()}"
              f"&hourly=shortwave_radiation,shortwave_radiation_instant&models=satellite_radiation_seamless&timezone=GMT")
-        j = json.loads(urllib.request.urlopen(u, timeout=60).read())["hourly"]
+        try:
+            j = json.loads(fetch(u))["hourly"]
+        except Exception as e:
+            print(sid, d, "open-meteo failed", e); continue
         un = u.replace("&hourly=shortwave_radiation,shortwave_radiation_instant", "&hourly=shortwave_radiation_instant&temporal_resolution=native")
-        jn = json.loads(urllib.request.urlopen(un, timeout=60).read())["hourly"]
+        jn = json.loads(fetch(un))["hourly"]
         ht = pd.to_datetime(j["time"], utc=True)
         hm = np.array([np.nan if v is None else v for v in j["shortwave_radiation"]])
         sel = (ht > t0) & (ht <= t1)                       # hour-ending values inside the window
@@ -36,7 +46,7 @@ for d in days:
               f"&format=onlycomma&latlon=no&missing=M&trace=T&report_type=3&year1={t0.year}&month1={t0.month}&day1={t0.day}&hour1=7"
               f"&year2={t1.year}&month2={t1.month}&day2={t1.day}&hour2=7")
         try:
-            rows = list(csv.DictReader(io.StringIO(urllib.request.urlopen(iu, timeout=60).read().decode())))
+            rows = list(csv.DictReader(io.StringIO(fetch(iu).decode())))
             tt = pd.to_datetime([r["valid"] for r in rows], utc=True)
             zz = loc.get_solarposition(tt).zenith.values
             sk = [r["skyc1"] for r, zv in zip(rows, zz) if zv < 85 and r["skyc1"] not in ("M", "")]
