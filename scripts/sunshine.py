@@ -328,7 +328,9 @@ def any_daylight(ts):
 def process_dsr(od, rd, S, cal, tls):
     M, spx = rd["M"], rd["spx"]
     raw = rd["arr"]
-    good = (raw != rd["fill"]) & (rd["dq"] == 0)
+    # keep "degraded" values too (DQF 1): NOAA flags most low-sun retrievals that way, which in winter is
+    # most of the afternoon; Open-Meteo's GOES-19 feed (and so Solar Output) keeps them as well
+    good = (raw != rd["fill"]) & (rd["dq"] <= 1)
     vals = raw.astype(np.float64) * rd["sf"]
     g, valid = M.mean(vals, good)
     tcell = rd["t0"] + M.frac_row * (rd["t1"] - rd["t0"])
