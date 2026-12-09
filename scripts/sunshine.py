@@ -605,8 +605,10 @@ def publish(sdir, site, S, ref, cal, open_days, closed, now_ts):
         j = pos[d]
         r = {f: A[f][j] for f in ("k", "c", "e", "p", "kn", "cn")}
         r["q"] = CK[j].astype(int) | (CC[j].astype(int) << 1)
+        is_open = recs.get(d, ("",))[0] == "open"
         for tag, start in (("m", date(d.year, d.month, 1)), ("s", season_start(d))):
-            j0 = pos[start]; n_exp = j - j0 + 1
+            # a day still in progress only counts once it is complete
+            j0 = pos[start]; n_exp = max(1, j - j0 + 1 - (0 if not is_open else 1))
             with np.errstate(invalid="ignore", divide="ignore"):
                 kk = np.where((rng(cKn, j0, j) >= 0.85 * n_exp) & (rng(cKw, j0, j) > 0), rng(cK, j0, j) / rng(cKw, j0, j), np.nan)
                 cc = np.where((rng(cCn, j0, j) >= 0.85 * n_exp) & (rng(cCw, j0, j) > 0), rng(cC, j0, j) / rng(cCw, j0, j), np.nan)
@@ -631,7 +633,7 @@ def publish(sdir, site, S, ref, cal, open_days, closed, now_ts):
             continue
         for start in (date(d.year, d.month, 1), season_start(d)):
             ds = [x for x in span if start <= x <= d]
-            n_exp = len(ds)
+            n_exp = max(1, len(ds) - (1 if recs[d][0] == "open" else 0))
             sk = np.zeros(n2); swk = np.zeros(n2); scc = np.zeros(n2); swc = np.zeros(n2); nk = np.zeros(n2); nc = np.zeros(n2)
             for x in ds:
                 v = DV.get(x)
