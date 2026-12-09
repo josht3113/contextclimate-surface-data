@@ -1,2 +1,3 @@
-432K	data/sun
-436K	bf
+11M	data/sun
+6.4M	data/site/sun
+2.2M	bf
