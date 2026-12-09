@@ -58,3 +58,4 @@ for d in days:
                     "CT_pipe": round(float(z["sCT"][i]), 3), "covC": round(float(z["sCovC"][i]), 3), "metar_clear_share": None if met is None else round(met, 3)})
 json.dump(out, open("probe/sun-out/validate.json", "w"), indent=1)
 for r in out: print(r)
+print("pairs", len(out), "median |R_pipe-R_ref|", float(np.median([abs(r["R_pipe"]-r["R_ref"]) for r in out])) if out else None)

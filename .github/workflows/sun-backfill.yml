@@ -3,11 +3,15 @@ name: Sunshine backfill
 # One-off: builds past days of the US Sunshine Map from the GOES-19 archive on AWS
 # (any range from 2025-04-07 on), in parallel chunks, and leaves them in an Actions
 # cache (key sun-bf-<run id>) that the hourly update merges on its next run.
+# Runs once by itself when this file first lands on main (the last 100 days).
 on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/sun-backfill.yml]
   workflow_dispatch:
     inputs:
-      start: { description: "First day (YYYY-MM-DD)", required: true }
-      end: { description: "Last day (YYYY-MM-DD)", required: true }
+      start: { description: "First day (YYYY-MM-DD); empty = 100 days ago", required: false }
+      end: { description: "Last day (YYYY-MM-DD); empty = 2 days ago", required: false }
       chunk: { description: "Days per job", default: "8" }
 
 permissions:
@@ -24,7 +28,10 @@ jobs:
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, datetime as dt
-          a = dt.date.fromisoformat("${{ inputs.start }}"); b = dt.date.fromisoformat("${{ inputs.end }}"); n = int("${{ inputs.chunk }}")
+          t = dt.datetime.utcnow().date()
+          a = dt.date.fromisoformat("${{ inputs.start }}" or (t - dt.timedelta(days=100)).isoformat())
+          b = dt.date.fromisoformat("${{ inputs.end }}" or (t - dt.timedelta(days=2)).isoformat())
+          n = int("${{ inputs.chunk }}" or 8)
           out = []
           while a <= b:
               e = min(b, a + dt.timedelta(days=n - 1)); out.append({"s": a.isoformat(), "e": e.isoformat()}); a = e + dt.timedelta(days=1)
