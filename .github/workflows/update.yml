@@ -49,6 +49,35 @@ jobs:
         timeout-minutes: 20
         run: python scripts/storms_build.py --data data
 
+      # US Sunshine Map (GOES-19). Never holds up the surface data either.
+      - name: Find a new sunshine backfill
+        id: sunbf
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          k=$(gh api "repos/${{ github.repository }}/actions/caches?key=sun-bf-&sort=created_at&direction=desc" --jq '.actions_caches[0].key // ""' || true)
+          m=$(cat data/sun/bf-merged.txt 2>/dev/null || true)
+          if [ -n "$k" ] && [ "$k" != "$m" ]; then echo "key=$k" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Restore sunshine backfill
+        if: steps.sunbf.outputs.key != ''
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: bf
+          key: ${{ steps.sunbf.outputs.key }}
+
+      - name: Sunshine
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          if [ -d bf/sun/days ]; then
+            python scripts/sunshine.py --data data --merge bf && echo "${{ steps.sunbf.outputs.key }}" > data/sun/bf-merged.txt
+          else
+            python scripts/sunshine.py --data data
+          fi
+
       - name: Save published window
         if: always() && hashFiles('data/site/manifest.json') != ''
         uses: actions/cache/save@v4

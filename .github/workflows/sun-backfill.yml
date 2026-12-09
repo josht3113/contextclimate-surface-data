@@ -1,0 +1,66 @@
+name: Sunshine backfill
+
+# One-off: builds past days of the US Sunshine Map from the GOES-19 archive on AWS
+# (any range from 2025-04-07 on), in parallel chunks, and leaves them in an Actions
+# cache (key sun-bf-<run id>) that the hourly update merges on its next run.
+on:
+  workflow_dispatch:
+    inputs:
+      start: { description: "First day (YYYY-MM-DD)", required: true }
+      end: { description: "Last day (YYYY-MM-DD)", required: true }
+      chunk: { description: "Days per job", default: "8" }
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      chunks: ${{ steps.p.outputs.chunks }}
+    steps:
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, datetime as dt
+          a = dt.date.fromisoformat("${{ inputs.start }}"); b = dt.date.fromisoformat("${{ inputs.end }}"); n = int("${{ inputs.chunk }}")
+          out = []
+          while a <= b:
+              e = min(b, a + dt.timedelta(days=n - 1)); out.append({"s": a.isoformat(), "e": e.isoformat()}); a = e + dt.timedelta(days=1)
+          print("chunks=" + json.dumps(out))
+          PY
+
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        c: ${{ fromJson(needs.plan.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install numpy netCDF4
+      - run: python scripts/sunshine.py --data bf --backfill ${{ matrix.c.s }} ${{ matrix.c.e }} --no-publish --max-scans 100000 --max-minutes 330
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sun-bf-${{ matrix.c.s }}
+          path: bf/sun/days
+          retention-days: 3
+
+  collect:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: bf-in, pattern: sun-bf-* }
+      - run: mkdir -p bf/sun/days && find bf-in -name '*.npz' -exec cp {} bf/sun/days/ \; && ls bf/sun/days | wc -l
+      - uses: actions/cache/save@v4
+        with:
+          path: bf
+          key: sun-bf-${{ github.run_id }}
