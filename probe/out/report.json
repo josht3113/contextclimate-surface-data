@@ -1,0 +1,3022 @@
+{
+ "noaa-goes19_products": [
+  "ABI-Flood-Day-Shapefiles/",
+  "ABI-Flood-Day-TIF/",
+  "ABI-Flood-Day/",
+  "ABI-Flood-Hourly-Shapefiles/",
+  "ABI-Flood-Hourly-TIF/",
+  "ABI-Flood-Hourly/",
+  "ABI-L1b-RadC/",
+  "ABI-L1b-RadF/",
+  "ABI-L1b-RadM/",
+  "ABI-L2-ACHA2KMC/",
+  "ABI-L2-ACHA2KMF/",
+  "ABI-L2-ACHA2KMM/",
+  "ABI-L2-ACHAC/",
+  "ABI-L2-ACHAF/",
+  "ABI-L2-ACHAM/",
+  "ABI-L2-ACHP2KMC/",
+  "ABI-L2-ACHP2KMF/",
+  "ABI-L2-ACHP2KMM/",
+  "ABI-L2-ACHTF/",
+  "ABI-L2-ACHTM/",
+  "ABI-L2-ACMC/",
+  "ABI-L2-ACMF/",
+  "ABI-L2-ACMM/",
+  "ABI-L2-ACTPC/",
+  "ABI-L2-ACTPF/",
+  "ABI-L2-ACTPM/",
+  "ABI-L2-ADPC/",
+  "ABI-L2-ADPF/",
+  "ABI-L2-ADPM/",
+  "ABI-L2-AICEF/",
+  "ABI-L2-AITAF/",
+  "ABI-L2-AODC/",
+  "ABI-L2-AODF/",
+  "ABI-L2-BRFC/",
+  "ABI-L2-BRFF/",
+  "ABI-L2-BRFM/",
+  "ABI-L2-CCLC/",
+  "ABI-L2-CCLF/",
+  "ABI-L2-CCLM/",
+  "ABI-L2-CMIPC/",
+  "ABI-L2-CMIPF/",
+  "ABI-L2-CMIPM/",
+  "ABI-L2-COD2KMF/",
+  "ABI-L2-CODC/",
+  "ABI-L2-CODF/",
+  "ABI-L2-CPSC/",
+  "ABI-L2-CPSF/",
+  "ABI-L2-CPSM/",
+  "ABI-L2-CTPC/",
+  "ABI-L2-CTPF/",
+  "ABI-L2-DMWC/",
+  "ABI-L2-DMWF/",
+  "ABI-L2-DMWM/",
+  "ABI-L2-DMWVC/",
+  "ABI-L2-DMWVF/",
+  "ABI-L2-DMWVM/",
+  "ABI-L2-DSIC/",
+  "ABI-L2-DSIF/",
+  "ABI-L2-DSIM/",
+  "ABI-L2-DSRF/",
+  "ABI-L2-FDCC/",
+  "ABI-L2-FDCF/",
+  "ABI-L2-FDCM/",
+  "ABI-L2-FSCC/",
+  "ABI-L2-FSCF/",
+  "ABI-L2-FSCM/",
+  "ABI-L2-LSAC/",
+  "ABI-L2-LSAF/",
+  "ABI-L2-LSAM/",
+  "ABI-L2-LST2KMF/",
+  "ABI-L2-LSTC/",
+  "ABI-L2-LSTF/",
+  "ABI-L2-LSTM/",
+  "ABI-L2-LVMPC/",
+  "ABI-L2-LVMPF/",
+  "ABI-L2-LVMPM/",
+  "ABI-L2-LVTPC/",
+  "ABI-L2-LVTPF/",
+  "ABI-L2-LVTPM/",
+  "ABI-L2-MCMIPC/",
+  "ABI-L2-MCMIPF/",
+  "ABI-L2-MCMIPM/",
+  "ABI-L2-PARF/",
+  "ABI-L2-RRQPEF/",
+  "ABI-L2-RSRF/",
+  "ABI-L2-SSTF/",
+  "ABI-L2-TPWC/",
+  "ABI-L2-TPWF/",
+  "ABI-L2-TPWM/",
+  "EXIS-L1b-SFEU/",
+  "EXIS-L1b-SFXR/",
+  "GLM-L2-LCFA/",
+  "MAG-L1b-GEOF/",
+  "SEIS-L1b-EHIS/",
+  "SEIS-L1b-MPSH/",
+  "SEIS-L1b-MPSL/",
+  "SEIS-L1b-SGPS/",
+  "SUVI-L1b-Fe093/",
+  "SUVI-L1b-Fe131/",
+  "SUVI-L1b-Fe171/",
+  "SUVI-L1b-Fe195/",
+  "SUVI-L1b-Fe284/",
+  "SUVI-L1b-He303/"
+ ],
+ "noaa-goes18_products": [
+  "ABI-Flood-Day-Shapefiles/",
+  "ABI-Flood-Day-TIF/",
+  "ABI-Flood-Day/",
+  "ABI-Flood-Hourly-Shapefiles/",
+  "ABI-Flood-Hourly-TIF/",
+  "ABI-Flood-Hourly/",
+  "ABI-L1b-RadC/",
+  "ABI-L1b-RadF/",
+  "ABI-L1b-RadM/",
+  "ABI-L2-ACHA2KMC/",
+  "ABI-L2-ACHA2KMF/",
+  "ABI-L2-ACHA2KMM/",
+  "ABI-L2-ACHAC/",
+  "ABI-L2-ACHAF/",
+  "ABI-L2-ACHAM/",
+  "ABI-L2-ACHP2KMC/",
+  "ABI-L2-ACHP2KMF/",
+  "ABI-L2-ACHP2KMM/",
+  "ABI-L2-ACHTF/",
+  "ABI-L2-ACHTM/",
+  "ABI-L2-ACMC/",
+  "ABI-L2-ACMF/",
+  "ABI-L2-ACMM/",
+  "ABI-L2-ACTPC/",
+  "ABI-L2-ACTPF/",
+  "ABI-L2-ACTPM/",
+  "ABI-L2-ADPC/",
+  "ABI-L2-ADPF/",
+  "ABI-L2-ADPM/",
+  "ABI-L2-AICEF/",
+  "ABI-L2-AITAF/",
+  "ABI-L2-AODC/",
+  "ABI-L2-AODF/",
+  "ABI-L2-BRFC/",
+  "ABI-L2-BRFF/",
+  "ABI-L2-BRFM/",
+  "ABI-L2-CCLC/",
+  "ABI-L2-CCLF/",
+  "ABI-L2-CCLM/",
+  "ABI-L2-CMIPC/",
+  "ABI-L2-CMIPF/",
+  "ABI-L2-CMIPM/",
+  "ABI-L2-COD2KMF/",
+  "ABI-L2-CODC/",
+  "ABI-L2-CODF/",
+  "ABI-L2-CPSC/",
+  "ABI-L2-CPSF/",
+  "ABI-L2-CPSM/",
+  "ABI-L2-CTPC/",
+  "ABI-L2-CTPF/",
+  "ABI-L2-DMWC/",
+  "ABI-L2-DMWF/",
+  "ABI-L2-DMWM/",
+  "ABI-L2-DMWVC/",
+  "ABI-L2-DMWVF/",
+  "ABI-L2-DMWVM/",
+  "ABI-L2-DSIC/",
+  "ABI-L2-DSIF/",
+  "ABI-L2-DSIM/",
+  "ABI-L2-DSRC/",
+  "ABI-L2-DSRF/",
+  "ABI-L2-DSRM/",
+  "ABI-L2-FDCC/",
+  "ABI-L2-FDCF/",
+  "ABI-L2-FDCM/",
+  "ABI-L2-FSCC/",
+  "ABI-L2-FSCF/",
+  "ABI-L2-FSCM/",
+  "ABI-L2-LSAC/",
+  "ABI-L2-LSAF/",
+  "ABI-L2-LSAM/",
+  "ABI-L2-LST2KMF/",
+  "ABI-L2-LSTC/",
+  "ABI-L2-LSTF/",
+  "ABI-L2-LSTM/",
+  "ABI-L2-LVMPC/",
+  "ABI-L2-LVMPF/",
+  "ABI-L2-LVMPM/",
+  "ABI-L2-LVTPC/",
+  "ABI-L2-LVTPF/",
+  "ABI-L2-LVTPM/",
+  "ABI-L2-MCMIPC/",
+  "ABI-L2-MCMIPF/",
+  "ABI-L2-MCMIPM/",
+  "ABI-L2-PARF/",
+  "ABI-L2-RRQPEF/",
+  "ABI-L2-RSRC/",
+  "ABI-L2-RSRF/",
+  "ABI-L2-SSTF/",
+  "ABI-L2-TPWC/",
+  "ABI-L2-TPWF/",
+  "ABI-L2-TPWM/",
+  "EXIS-L1b-SFEU/",
+  "EXIS-L1b-SFXR/",
+  "GLM-L2-LCFA/",
+  "MAG-L1b-GEOF/",
+  "SEIS-L1b-EHIS/",
+  "SEIS-L1b-MPSH/",
+  "SEIS-L1b-MPSL/",
+  "SEIS-L1b-SGPS/",
+  "SUVI-L1b-Fe093/",
+  "SUVI-L1b-Fe131/",
+  "SUVI-L1b-Fe171/",
+  "SUVI-L1b-Fe195/",
+  "SUVI-L1b-Fe284/",
+  "SUVI-L1b-He303/"
+ ],
+ "ABI-L2-DSRF": {
+  "n_in_hour": 6,
+  "sizes_MB": [
+   36.99,
+   36.8,
+   36.56,
+   36.28,
+   35.93,
+   35.56
+  ],
+  "latency_min": [
+   17.6,
+   17.3,
+   17.4,
+   17.3,
+   17.3,
+   17.2
+  ],
+  "first": "ABI-L2-DSRF/2026/342/18/OR_ABI-L2-DSRF-M6_G19_s20263421800203_e20263421809512_c20263421817270.nc"
+ },
+ "ABI-L2-ACMF": {
+  "n_in_hour": 6,
+  "sizes_MB": [
+   25.52,
+   25.57,
+   25.6,
+   25.62,
+   25.63,
+   25.64
+  ],
+  "latency_min": [
+   10.2,
+   10.5,
+   10.2,
+   10.3,
+   10.2,
+   10.2
+  ],
+  "first": "ABI-L2-ACMF/2026/342/18/OR_ABI-L2-ACMF-M6_G19_s20263421800203_e20263421809512_c20263421810216.nc"
+ },
+ "ABI-L2-ACMC": {
+  "n_in_hour": 12,
+  "sizes_MB": [
+   4.49,
+   4.47,
+   4.47,
+   4.46,
+   4.45,
+   4.44,
+   4.44,
+   4.43,
+   4.43,
+   4.43,
+   4.43,
+   4.43
+  ],
+  "latency_min": [
+   3.4,
+   3.5,
+   3.5,
+   3.3,
+   3.3,
+   3.4,
+   3.4,
+   3.3,
+   3.4,
+   3.4,
+   3.4,
+   3.6
+  ],
+  "first": "ABI-L2-ACMC/2026/342/18/OR_ABI-L2-ACMC-M6_G19_s20263421801171_e20263421803544_c20263421804300.nc"
+ },
+ "ABI-L2-ACHAF": {
+  "n_in_hour": 6,
+  "sizes_MB": [
+   1.61,
+   1.61,
+   1.61,
+   1.61,
+   1.61,
+   1.61
+  ],
+  "latency_min": [
+   12.5,
+   12.4,
+   12.4,
+   12.3,
+   12.4,
+   12.4
+  ],
+  "first": "ABI-L2-ACHAF/2026/342/18/OR_ABI-L2-ACHAF-M6_G19_s20263421800203_e20263421809512_c20263421812367.nc"
+ },
+ "ABI-L2-CODF": {
+  "n_in_hour": 6,
+  "sizes_MB": [
+   6.95,
+   6.93,
+   6.91,
+   6.88,
+   6.84,
+   6.8
+  ],
+  "latency_min": [
+   14.2,
+   13.8,
+   14.3,
+   13.8,
+   13.8,
+   13.9
+  ],
+  "first": "ABI-L2-CODF/2026/342/18/OR_ABI-L2-CODF-M6_G19_s20263421800203_e20263421809512_c20263421814017.nc"
+ },
+ "g18_DSRF": {
+  "n": 6,
+  "sizes_MB": [
+   33.09,
+   33.7,
+   34.3,
+   34.87,
+   35.37,
+   35.84
+  ]
+ },
+ "newest_DSRF": {
+  "key": "ABI-L2-DSRF/2026/343/00/OR_ABI-L2-DSRF-M6_G19_s20263430000204_e20263430009512_c20263430016023.nc",
+  "modified": "2026-12-09T00:16:09.000Z",
+  "probe_time": "2026-12-09T00:22:38.834632+00:00",
+  "age_min": 22.3
+ },
+ "ABI-L2-DSRF_file": {
+  "key": "ABI-L2-DSRF/2026/342/18/OR_ABI-L2-DSRF-M6_G19_s20263421800203_e20263421809512_c20263421817270.nc",
+  "dl_s": 0.6,
+  "desc": {
+   "dims": {
+    "y": 5424,
+    "x": 5424,
+    "number_of_time_bounds": 2,
+    "band": 1,
+    "number_of_image_bounds": 2,
+    "number_of_LZA_bounds": 2,
+    "number_of_SZA_bounds": 2,
+    "number_of_wavelength_bounds": 2
+   },
+   "vars": {
+    "y": {
+     "shape": [
+      5424
+     ],
+     "dtype": "int16",
+     "attrs": {
+      "scale_factor": "-5.6e-05",
+      "add_offset": "0.151844",
+      "units": "rad",
+      "axis": "Y",
+      "long_name": "GOES fixed grid projection y-coordinate",
+      "standard_name": "projection_y_coordinate"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "x": {
+     "shape": [
+      5424
+     ],
+     "dtype": "int16",
+     "attrs": {
+      "scale_factor": "5.6e-05",
+      "add_offset": "-0.151844",
+      "units": "rad",
+      "axis": "X",
+      "long_name": "GOES fixed grid projection x-coordinate",
+      "standard_name": "projection_x_coordinate"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "t": {
+     "shape": [],
+     "dtype": "float64",
+     "attrs": {
+      "long_name": "J2000 epoch mid-point between the start and end image scan in seconds",
+      "standard_name": "time",
+      "units": "seconds since 2000-01-01 12:00:00",
+      "axis": "T",
+      "bounds": "time_bounds"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "time_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float64",
+     "attrs": {
+      "long_name": "Scan start and end times in seconds since epoch (2000-01-01 12:00:00)"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "goes_imager_projection": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "perspective_point_height": "35786023.0",
+      "semi_major_axis": "6378137.0",
+      "semi_minor_axis": "6356752.31414",
+      "inverse_flattening": "298.2572221",
+      "latitude_of_projection_origin": "0.0",
+      "longitude_of_projection_origin": "-75.0",
+      "long_name": "GOES-R ABI fixed grid projection",
+      "grid_mapping_name": "geostationary",
+      "sweep_angle_axis": "x"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "y_image": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "GOES-R fixed grid projection y-coordinate center of image",
+      "standard_name": "projection_y_coordinate",
+      "units": "rad",
+      "axis": "Y"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "y_image_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "GOES-R fixed grid projection y-coordinate north/south extent of image",
+      "units": "rad"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "x_image": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "GOES-R fixed grid projection x-coordinate center of image",
+      "standard_name": "projection_x_coordinate",
+      "units": "rad",
+      "axis": "X"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "x_image_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "GOES-R fixed grid projection x-coordinate west/east extent of image",
+      "units": "rad"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "nominal_satellite_subpoint_lat": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "nominal satellite subpoint latitude (platform latitude)",
+      "standard_name": "latitude",
+      "units": "degrees_north"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "nominal_satellite_subpoint_lon": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "nominal satellite subpoint longitude (platform longitude)",
+      "standard_name": "longitude",
+      "units": "degrees_east"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "nominal_satellite_height": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "nominal satellite height above GRS 80 ellipsoid (platform altitude)",
+      "standard_name": "height_above_reference_ellipsoid",
+      "units": "km"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "geospatial_lat_lon_extent": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "geospatial_westbound_longitude": "-156.2995",
+      "geospatial_northbound_latitude": "81.3282",
+      "geospatial_eastbound_longitude": "6.2995",
+      "geospatial_southbound_latitude": "-81.3282",
+      "geospatial_lat_center": "0.0",
+      "geospatial_lon_center": "-75.0",
+      "geospatial_lat_nadir": "0.0",
+      "geospatial_lon_nadir": "-75.0",
+      "long_name": "geospatial latitude and longitude references",
+      "geospatial_lat_units": "degrees_north",
+      "geospatial_lon_units": "degrees_east"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "DSR": {
+     "shape": [
+      5424,
+      5424
+     ],
+     "dtype": "uint16",
+     "attrs": {
+      "_FillValue": "65535",
+      "valid_range": "[    0 65535]",
+      "scale_factor": "0.02289028",
+      "add_offset": "0.0",
+      "units": "W m-2",
+      "long_name": "ABI L2+ Downward Shortwave Radiation: Surface",
+      "standard_name": "surface_downwelling_shortwave_flux_in_air",
+      "resolution": "y: 0.000056 rad x: 0.000056 rad",
+      "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle quantitative_solar_zenith_angl",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "retrieval_local_zenith_angle: point (good or degraded quality pixel produced) quantitative_local_zenith_angle: point (go",
+      "ancillary_variables": "DQF"
+     },
+     "chunk": "[226, 226]",
+     "filt": "{'zlib': True, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': True, 'complevel': 4, 'fletcher32': False}"
+    },
+    "DQF": {
+     "shape": [
+      5424,
+      5424
+     ],
+     "dtype": "uint8",
+     "attrs": {
+      "_FillValue": "255",
+      "valid_range": "[0 1]",
+      "flag_values": "[0 1]",
+      "number_of_qf_values": "2",
+      "percent_good_quality_qf": "0.85539144",
+      "percent_degraded_quality_or_invalid_qf": "0.14460854",
+      "units": "1",
+      "long_name": "ABI L2+ Downward Shortwave Radiation data quality flags",
+      "standard_name": "status_flag",
+      "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle quantitative_solar_zenith_angl",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "retrieval_local_zenith_angle: point quantitative_local_zenith_angle: point retrieval_solar_zenith_angle: point quantitat",
+      "flag_meanings": "good_quality_qf degraded_quality_or_invalid_qf"
+     },
+     "chunk": "[226, 226]",
+     "filt": "{'zlib': True, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': True, 'complevel': 4, 'fletcher32': False}"
+    },
+    "retrieval_local_zenith_angle": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good or de",
+      "standard_name": "platform_zenith_angle",
+      "units": "degree",
+      "bounds": "retrieval_local_zenith_angle_bounds"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "quantitative_local_zenith_angle": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good quali",
+      "standard_name": "platform_zenith_angle",
+      "units": "degree",
+      "bounds": "quantitative_local_zenith_angle_bounds"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "retrieval_local_zenith_angle_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "local zenith angle degree range where good or degraded quality downward shortwave radiation: surface data is produced"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "quantitative_local_zenith_angle_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "local zenith angle degree range where good quality downward shortwave radiation: surface data is produced"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "retrieval_solar_zenith_angle": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good or degraded",
+      "standard_name": "solar_zenith_angle",
+      "units": "degree",
+      "bounds": "retrieval_solar_zenith_angle_bounds"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "quantitative_solar_zenith_angle": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good quality dow",
+      "standard_name": "solar_zenith_angle",
+      "units": "degree",
+      "bounds": "quantitative_solar_zenith_angle_bounds"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "retrieval_solar_zenith_angle_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "solar zenith angle degree range where good or degraded quality downward shortwave radiation: surface data is produced"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "quantitative_solar_zenith_angle_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "solar zenith angle degree range where good quality downward shortwave radiation: surface data is produced"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "dsr_product_wavelength": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "central wavelength for downward shortwave radiation: surface product data",
+      "standard_name": "radiation_wavelength",
+      "units": "um",
+      "bounds": "dsr_product_wavelength_bounds"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "dsr_product_wavelength_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "wavelength range for downward shortwave radiation: surface data"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "retrieval_pixel_count": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "_FillValue": "-1",
+      "long_name": "number of attempted shortwave radiation algorithm retrievals",
+      "units": "count",
+      "coordinates": "retrieval_local_zenith_angle retrieval_solar_zenith_angle dsr_product_wavelength t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "retrieval_local_zenith_angle: sum retrieval_solar_zenith_angle: sum dsr_product_wavelength: sum t: sum area: sum (interv"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "lza_pixel_count": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "_FillValue": "-1",
+      "long_name": "number of attempted shortwave radiation algorithm retrievals that do not exceed LZA threshold",
+      "units": "count",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle dsr_product_wavelength t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum dsr_product_wavelength: sum t: sum area: sum (int"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "outlier_pixel_count": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "_FillValue": "-1",
+      "long_name": "number of downward shortwave radiation: surface pixels whose value is outside valid measurement range",
+      "units": "count",
+      "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle dsr_product_wavelength t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum dsr_product_wavelength: sum t: sum area: sum ("
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "image_cloud_fraction": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[0. 1.]",
+      "long_name": "mean total cloud fraction in downward shortwave radiation: surface image",
+      "standard_name": "cloud_area_fraction",
+      "units": "percent",
+      "coordinates": "retrieval_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "retrieval_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: g"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "minimum_sza": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[ 0. 90.]",
+      "long_name": "minimum solar zenith angle in downward shortwave radiation: surface image",
+      "standard_name": "solar_zenith_angle",
+      "units": "degree",
+      "coordinates": "retrieval_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "retrieval_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "maximum_sza": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[ 0. 90.]",
+      "long_name": "maximum solar zenith angle in downward shortwave radiation: surface image",
+      "standard_name": "solar_zenith_angle",
+      "units": "degree",
+      "coordinates": "retrieval_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "retrieval_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comment"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "mean_sza": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[ 0. 90.]",
+      "long_name": "mean solar zenith angle in downward shortwave radiation: surface image",
+      "standard_name": "solar_zenith_angle",
+      "units": "degree",
+      "coordinates": "retrieval_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "retrieval_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: g"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "std_dev_sza": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "standard deviation of solar zenith angle values in downward shortwave radiation: surface image",
+      "standard_name": "solar_zenith_angle",
+      "units": "degree",
+      "coordinates": "retrieval_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "retrieval_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.000056 "
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "minimum_dsr": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[   0. 1500.]",
+      "long_name": "minimum downward shortwave radiation: surface",
+      "standard_name": "surface_downwelling_shortwave_flux_in_air",
+      "units": "W m-2",
+      "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle dsr_product_wavelength t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum dsr_product_wavelength: sum t: sum area: minim"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "maximum_dsr": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[   0. 1500.]",
+      "long_name": "maximum downward shortwave radiation: surface",
+      "standard_name": "surface_downwelling_shortwave_flux_in_air",
+      "units": "W m-2",
+      "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle dsr_product_wavelength t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum dsr_product_wavelength: sum t: sum area: maxim"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "mean_dsr": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[   0. 1500.]",
+      "long_name": "mean downward shortwave radiation: surface",
+      "standard_name": "surface_downwelling_shortwave_flux_in_air",
+      "units": "W m-2",
+      "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle dsr_product_wavelength t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum dsr_product_wavelength: sum t: sum area: mean "
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "std_dev_dsr": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "standard deviation of downward shortwave radiation: surface values",
+      "standard_name": "surface_downwelling_shortwave_flux_in_air",
+      "units": "W m-2",
+      "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle dsr_product_wavelength t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum dsr_product_wavelength: sum t: sum area: stand"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "algorithm_dynamic_input_data_container": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "long_name": "container for filenames of dynamic algorithm input data",
+      "input_ABI_L2_intermediate_product_reflectance_band_1_2km_data": "OR_I_ABI-L2-CMIPF-M6C01_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_band_2_2km_data": "OR_I_ABI-L2-CMIPF-M6C02_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_band_3_2km_data": "OR_I_ABI-L2-CMIPF-M6C03_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_band_4_2km_data": "OR_I_ABI-L2-CMIPF-M6C04_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_band_5_2km_data": "OR_I_ABI-L2-CMIPF-M6C05_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_band_6_2km_data": "OR_I_ABI-L2-CMIPF-M6C06_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_dynamic_ancillary_global_snow_mask_data": "OR_I_ANC-GlobalSnowMask_s*_e*_c*.nc",
+      "input_dynamic_ancillary_NWP_total_column_ozone_data": "OR_I_ANC-TotalOzone-TI_s*_e*_c*.nc",
+      "input_dynamic_ancillary_NWP_total_precipitable_water_data": "OR_I_ANC-TPW-TI_s*_e*_c*.nc",
+      "input_ABI_L2_auxiliary_cosine_solar_zenith_angle_data": "OR_I_ABI-L2-AUXF-M6_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_auxiliary_sun_satellite_relative_azimuth_angle_data": "OR_I_ABI-L2-AUXF-M6_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_auxiliary_solar_zenith_angle_data": "OR_I_ABI-L2-AUXF-M6_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_cloud_effective_particle_size_data": "OR_ABI-L2-CPSF-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_intermediate_product_cloud_optical_depth_2km_data": "OR_ABI-L2-COD2KMF-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_aerosol_optical_depth_550nm_data": "OR_ABI-L2-AODF-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_intermediate_product_fine_aerosol_data": "OR_I_ABI-L2-AODF-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_cloud_top_altitude_2km_data": "OR_ABI-L2-ACHA2KMF-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_cloud_top_pressure_2km_data": "OR_ABI-L2-ACHP2KMF-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_binary_cloud_mask_block_level_degradation_flag": "OR_ABI-L2-ACMF-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_cloud_mask_data_quality_flag_data": "OR_ABI-L2-ACMF-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_4_level_cloud_mask_data": "OR_ABI-L2-ACMF-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_cloud_top_phase_data": "OR_ABI-L2-ACTPF-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_total_precipitable_water_data": "OR_ABI-L2-TPWF-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_surface_albedo_data": "OR_ABI-L2-LSAF-M6_G19_s20263421800203_e20263421809512_c*.nc"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "processing_parm_version_container": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "long_name": "container for processing parameter filenames",
+      "L2_processing_parm_version": "OR_ABI-L2-PARM-SRB_v02r00.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ANC-L2-PARM-ANCILLARY_v01r00.zip, OR_ABI-L2-PARM"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "algorithm_product_version_container": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "long_name": "container for algorithm package filename and product version",
+      "algorithm_version": "OR_ABI-L2-ALG-SRB_v02r00.zip",
+      "product_version": "v02r00"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "granule_level_quality_flag": {
+     "shape": [],
+     "dtype": "int64",
+     "attrs": {
+      "flag_masks": "[ 0  1 63]",
+      "_FillValue": "-999",
+      "valid_range": "[ 0 63]",
+      "long_name": "Cloud Mask Granule Level Degradation Quality Flag",
+      "flag_meanings": "valid_channels channel_missing algorithm_failure",
+      "units": "1"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "percent_uncorrectable_GRB_errors": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[0. 1.]",
+      "long_name": "percent data lost due to uncorrectable GRB errors",
+      "units": "percent",
+      "coordinates": "t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "t: sum area: sum (uncorrectable GRB errors only)"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "percent_uncorrectable_L0_errors": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[0. 1.]",
+      "long_name": "percent data lost due to uncorrectable L0 errors",
+      "units": "percent",
+      "coordinates": "t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "t: sum area: sum (uncorrectable L0 errors only)"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    }
+   },
+   "global": {
+    "naming_authority": "gov.nesdis.noaa",
+    "Conventions": "CF-1.7",
+    "Metadata_Conventions": "Unidata Dataset Discovery v1.0",
+    "standard_name_vocabulary": "CF Standard Name Table (v35, 20 July 2016)",
+    "institution": "DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Environmental Satellite, Data, and Informatio",
+    "project": "GOES",
+    "production_site": "GCCS",
+    "production_environment": "OE",
+    "production_cluster": "L2 Blue",
+    "spatial_resolution": "2.0km at nadir",
+    "orbital_slot": "GOES-East",
+    "platform_ID": "G19",
+    "instrument_type": "GOES-R Series Advanced Baseline Imager (ABI)",
+    "scene_id": "Full Disk",
+    "instrument_ID": "FM4",
+    "dataset_name": "OR_ABI-L2-DSRF-M6_G19_s20263421800203_e20263421809512_c20263421817270.nc",
+    "title": "Advanced Baseline Imager (ABI) Level 2+ Enterprise Downward Shortwave Radiation: Surface",
+    "summary": "The Downward Shortwave Radiation: Surface product consists of pixels containing the instantaneous total shortwave irradiance (flux) received at the Ea",
+    "iso_series_metadata_id": "de00d810-b013-11e1-afa6-0800200c9a66",
+    "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0",
+    "keywords": "ATMOSPHERE > ATMOSPHERIC RADIATION > SHORTWAVE RADIATION",
+    "license": "Unclassified data.  Access is restricted to approved users only.",
+    "processing_level": "National Aeronautics and Space Administration (NASA) L2",
+    "cdm_data_type": "Image",
+    "date_created": "2026-12-08T18:17:27.0Z",
+    "time_coverage_start": "2026-12-08T18:00:20.3Z",
+    "time_coverage_end": "2026-12-08T18:09:51.2Z",
+    "timeline_id": "ABI Mode 6",
+    "production_data_source": "Realtime",
+    "id": "2fc79798-015e-4865-ba2c-31f0882284df"
+   }
+  }
+ },
+ "ABI-L2-ACMF_file": {
+  "key": "ABI-L2-ACMF/2026/342/18/OR_ABI-L2-ACMF-M6_G19_s20263421800203_e20263421809512_c20263421810216.nc",
+  "dl_s": 0.6,
+  "desc": {
+   "dims": {
+    "y": 5424,
+    "x": 5424,
+    "number_of_time_bounds": 2,
+    "band": 1,
+    "number_of_image_bounds": 2,
+    "number_of_LZA_bounds": 2,
+    "number_of_SZA_bounds": 2,
+    "RTM_BT_comparison_bands": 2,
+    "number_of_focal_planes_used": 2
+   },
+   "vars": {
+    "y": {
+     "shape": [
+      5424
+     ],
+     "dtype": "int16",
+     "attrs": {
+      "scale_factor": "-5.6e-05",
+      "add_offset": "0.151844",
+      "units": "rad",
+      "axis": "Y",
+      "long_name": "GOES fixed grid projection y-coordinate",
+      "standard_name": "projection_y_coordinate"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "x": {
+     "shape": [
+      5424
+     ],
+     "dtype": "int16",
+     "attrs": {
+      "scale_factor": "5.6e-05",
+      "add_offset": "-0.151844",
+      "units": "rad",
+      "axis": "X",
+      "long_name": "GOES fixed grid projection x-coordinate",
+      "standard_name": "projection_x_coordinate"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "t": {
+     "shape": [],
+     "dtype": "float64",
+     "attrs": {
+      "long_name": "J2000 epoch mid-point between the start and end image scan in seconds",
+      "standard_name": "time",
+      "units": "seconds since 2000-01-01 12:00:00",
+      "axis": "T",
+      "bounds": "time_bounds"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "time_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float64",
+     "attrs": {
+      "long_name": "Scan start and end times in seconds since epoch (2000-01-01 12:00:00)"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "goes_imager_projection": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "perspective_point_height": "35786023.0",
+      "semi_major_axis": "6378137.0",
+      "semi_minor_axis": "6356752.31414",
+      "inverse_flattening": "298.2572221",
+      "latitude_of_projection_origin": "0.0",
+      "longitude_of_projection_origin": "-75.0",
+      "long_name": "GOES-R ABI fixed grid projection",
+      "grid_mapping_name": "geostationary",
+      "sweep_angle_axis": "x"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "y_image": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "GOES-R fixed grid projection y-coordinate center of image",
+      "standard_name": "projection_y_coordinate",
+      "units": "rad",
+      "axis": "Y"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "y_image_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "GOES-R fixed grid projection y-coordinate north/south extent of image",
+      "units": "rad"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "x_image": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "GOES-R fixed grid projection x-coordinate center of image",
+      "standard_name": "projection_x_coordinate",
+      "units": "rad",
+      "axis": "X"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "x_image_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "GOES-R fixed grid projection x-coordinate west/east extent of image",
+      "units": "rad"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "nominal_satellite_subpoint_lat": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "nominal satellite subpoint latitude (platform latitude)",
+      "standard_name": "latitude",
+      "units": "degrees_north"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "nominal_satellite_subpoint_lon": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "nominal satellite subpoint longitude (platform longitude)",
+      "standard_name": "longitude",
+      "units": "degrees_east"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "nominal_satellite_height": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "nominal satellite height above GRS 80 ellipsoid (platform altitude)",
+      "standard_name": "height_above_reference_ellipsoid",
+      "units": "km"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "geospatial_lat_lon_extent": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "geospatial_westbound_longitude": "-156.2995",
+      "geospatial_northbound_latitude": "81.3282",
+      "geospatial_eastbound_longitude": "6.2995",
+      "geospatial_southbound_latitude": "-81.3282",
+      "geospatial_lat_center": "0.0",
+      "geospatial_lon_center": "-75.0",
+      "geospatial_lat_nadir": "0.0",
+      "geospatial_lon_nadir": "-75.0",
+      "long_name": "geospatial latitude and longitude references",
+      "geospatial_lat_units": "degrees_north",
+      "geospatial_lon_units": "degrees_east"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "BCM": {
+     "shape": [
+      5424,
+      5424
+     ],
+     "dtype": "uint8",
+     "attrs": {
+      "_FillValue": "255",
+      "valid_range": "[0 1]",
+      "flag_values": "[0 1]",
+      "long_name": "ABI L2+ Clear Sky Mask",
+      "standard_name": "cloud_binary_mask",
+      "units": "1",
+      "resolution": "y: 0.000056 rad x: 0.000056 rad",
+      "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle t y x",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "retrieval_local_zenith_angle: point (good or degraded quality pixel produced) quantitative_local_zenith_angle: point (go",
+      "flag_meanings": "clear_or_probably_clear cloudy_or_probably_cloudy",
+      "ancillary_variables": "DQF",
+      "clear_pixel_definition": "no cloud detected and failed a test for high values of spatial heterogeneity",
+      "probably_clear_pixel_definition": "no cloud detected but passed a test for high values of spatial heterogeneity and one or more neighboring pixels identifi",
+      "probably_cloudy_pixel_definition": "cloud detected but likely contains a cloud edge, since one or more neighboring pixels are clear. pixel is probably cloud",
+      "cloudy_pixel_definition": "cloud detected and failed a test for cloud edges"
+     },
+     "chunk": "[226, 226]",
+     "filt": "{'zlib': True, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': True, 'complevel': 4, 'fletcher32': False}"
+    },
+    "ACM": {
+     "shape": [
+      5424,
+      5424
+     ],
+     "dtype": "uint8",
+     "attrs": {
+      "flag_values": "[0 1 2 3]",
+      "_FillValue": "255",
+      "long_name": "(Real-Value) four level cloud mask",
+      "flag_meanings": "clear probably_clear probably_cloudy cloudy",
+      "grid_mapping": "goes_imager_projection",
+      "coordinates": "y x"
+     },
+     "chunk": "[226, 226]",
+     "filt": "{'zlib': True, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': True, 'complevel': 4, 'fletcher32': False}"
+    },
+    "Cloud_Probabilities": {
+     "shape": [
+      5424,
+      5424
+     ],
+     "dtype": "uint16",
+     "attrs": {
+      "_FillValue": "65535",
+      "valid_range": "[0 1]",
+      "scale_factor": "1.5261e-05",
+      "add_offset": "0.0",
+      "long_name": "ABI Cloud Mask product Cloud Probabilities",
+      "grid_mapping": "goes_imager_projection",
+      "coordinates": "y x"
+     },
+     "chunk": "[226, 226]",
+     "filt": "{'zlib': True, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': True, 'complevel': 4, 'fletcher32': False}"
+    },
+    "DQF": {
+     "shape": [
+      5424,
+      5424
+     ],
+     "dtype": "uint8",
+     "attrs": {
+      "_FillValue": "255",
+      "valid_range": "[0 6]",
+      "flag_values": "[0 1 2 3 4 5 6]",
+      "number_of_qf_values": "7",
+      "percent_good_quality_qf": "1.0",
+      "percent_bad_quality_qf": "0.0",
+      "percent_space_qf": "0.0",
+      "percent_degraded_quality_qf": "0.0",
+      "long_name": "ABI L2+ Clear Sky Mask data quality flags",
+      "standard_name": "status_flag",
+      "units": "1",
+      "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle t y x",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "retrieval_local_zenith_angle: point quantitative_local_zenith_angle: point retrieval_solar_zenith_angle: point t: point ",
+      "flag_meanings": "good_quality_qf bad_quality_qf space_qf spare spare spare degraded_quality_qf"
+     },
+     "chunk": "[226, 226]",
+     "filt": "{'zlib': True, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': True, 'complevel': 4, 'fletcher32': False}"
+    },
+    "total_number_of_cloud_mask_points": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "_FillValue": "-1",
+      "long_name": "total number of clear sky mask pixels",
+      "units": "count",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment:"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "number_of_clear_pixels": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "_FillValue": "-1",
+      "long_name": "number of clear pixels that do not exceed local zenith angle threshold",
+      "units": "count",
+      "coordinates": "quantitative_local_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment:"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "number_of_probably_clear_pixels": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "_FillValue": "-1",
+      "long_name": "number of probably clear pixels (surrounding NxN pixels centered on pixel have high degree of spatial heterogeneity, and",
+      "units": "count",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment:"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "number_of_probably_cloudy_pixels": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "_FillValue": "-1",
+      "long_name": "number of probably cloudy pixels (cloud detected in pixel, likely contains a cloud edge, and one or more adjacent pixels",
+      "units": "count",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment:"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "number_of_cloudy_pixels": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "_FillValue": "-1",
+      "long_name": "number of cloudy pixels that do not exceed local zenith angle threshold",
+      "units": "count",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment:"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "percent_clear_pixels": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[0. 1.]",
+      "long_name": "percent of clear pixels that do not exceed local zenith angle threshold",
+      "standard_name": "clear_sky_area_fraction",
+      "units": "percent",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment:"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "percent_probably_clear_pixels": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[0. 1.]",
+      "long_name": "percent of probably clear pixels (surrounding NxN pixels centered on pixel have high degree of spatial heterogeneity, an",
+      "standard_name": "clear_sky_area_fraction",
+      "units": "percent",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment:"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "percent_probably_cloudy_pixels": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[0. 1.]",
+      "long_name": "percent of probably cloudy pixels (cloud detected in pixel, likely contains a cloud edge, and one or more adjacent pixel",
+      "standard_name": "cloud_area_fraction",
+      "units": "percent",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle : sum t: sum area: sum (interval: 0.000056 rad comment"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "percent_cloudy_pixels": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[0. 1.]",
+      "long_name": "percent of cloudy pixels that do not exceed local zenith angle threshold",
+      "standard_name": "cloud_area_fraction",
+      "units": "percent",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment:"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "min_obs_modeled_diff_RTM_BT_comparison_bands_all_sky": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "minimum difference of the observed and modeled brightness temperature (Joint Center for Satellite Data Assimilation Comm",
+      "units": "K",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle RTM_BT_comparison_band_ids RTM_BT_comparison_wavelengths t ",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comm"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "max_obs_modeled_diff_RTM_BT_comparison_bands_all_sky": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "maximum difference of the observed and modeled brightness temperature (Joint Center for Satellite Data Assimilation Comm",
+      "units": "K",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle RTM_BT_comparison_band_ids RTM_BT_comparison_wavelengths t ",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comm"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "mean_obs_modeled_diff_RTM_BT_comparison_bands_all_sky": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "mean difference of the observed and modeled brightness temperature (Joint Center for Satellite Data Assimilation Communi",
+      "units": "K",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle RTM_BT_comparison_band_ids RTM_BT_comparison_wavelengths t ",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "std_dev_obs_modeled_diff_RTM_BT_comparison_bands_all_sky": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "standard deviation of the difference of the observed and modeled brightness temperature values (Joint Center for Satelli",
+      "units": "K",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle RTM_BT_comparison_band_ids RTM_BT_comparison_wavelengths t ",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.0000"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "min_obs_modeled_diff_RTM_BT_comparison_bands_clear_sky": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "minimum difference of the observed and modeled brightness temperature (Joint Center for Satellite Data Assimilation Comm",
+      "units": "K",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle RTM_BT_comparison_band_ids RTM_BT_comparison_wavelengths t ",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comm"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "max_obs_modeled_diff_RTM_BT_comparison_bands_clear_sky": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "maximum difference of the observed and modeled brightness temperature (Joint Center for Satellite Data Assimilation Comm",
+      "units": "K",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle RTM_BT_comparison_band_ids RTM_BT_comparison_wavelengths t ",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comm"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "mean_obs_modeled_diff_RTM_BT_comparison_bands_clear_sky": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "mean difference of the observed and modeled brightness temperature (Joint Center for Satellite Data Assimilation Communi",
+      "units": "K",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle RTM_BT_comparison_band_ids RTM_BT_comparison_wavelengths t ",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "std_dev_obs_modeled_diff_RTM_BT_comparison_bands_clear_sky": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "standard deviation of the differences of the observed and modeled brightness temperature values (Joint Center for Satell",
+      "units": "K",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle RTM_BT_comparison_band_ids RTM_BT_comparison_wavelengths t ",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.0000"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "granule_level_quality_flag": {
+     "shape": [],
+     "dtype": "int64",
+     "attrs": {
+      "flag_masks": "[ 0  1 63]",
+      "_FillValue": "-999",
+      "valid_range": "[ 0 63]",
+      "long_name": "Cloud Mask Granule Level Degradation Quality Flag",
+      "flag_meanings": "valid_channels channel_missing algorithm_failure",
+      "units": "1"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "focal_plane_temperatures": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "Focal Plane Temperature from the second and third focal planes used in the Cloud Mask algorithm to determine mitigation ",
+      "units": "K",
+      "coordinates": "quantitative_local_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment:"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "algorithm_dynamic_input_data_container": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "long_name": "container for filenames of dynamic algorithm input data",
+      "input_ABI_L1b_radiance_band_7_2km_data": "OR_ABI-L1b-RadF-M6C07_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L1b_FPT_from_focal_plane_2": "OR_ABI-L1b-RadF-M6C07_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L1b_FPT_from_focal_plane_3": "OR_ABI-L1b-RadF-M6C12_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_brightness_temperature_band_7_2km_data": "OR_ABI-L2-CMIPF-M6C07_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_brightness_temperature_band_9_2km_data": "OR_ABI-L2-CMIPF-M6C09_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_brightness_temperature_band_11_2km_data": "OR_ABI-L2-CMIPF-M6C11_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_brightness_temperature_band_13_2km_data": "OR_ABI-L2-CMIPF-M6C13_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_brightness_temperature_band_14_2km_data": "OR_ABI-L2-CMIPF-M6C14_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_brightness_temperature_band_15_2km_data": "OR_ABI-L2-CMIPF-M6C15_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_brightness_temperature_band_16_2km_data": "OR_ABI-L2-CMIPF-M6C16_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_band_2_half_km_data": "OR_I_ABI-L2-CMIPF-M6C02_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_intermediate_product_top_of_atmosphere_solar_corrected_emissivities_data": "OR_I_ABI-L2-ESCF-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_intermediate_product_brightness_temperature_spatial_uniformity_maximum_band_13_data": "OR_I_ABI-L2-ESUF-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_intermediate_product_brightness_temperature_spatial_uniformity_maximum_band_14_data": "OR_I_ABI-L2-ESUF-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_intermediate_product_brightness_temperature_spatial_uniformity_standard_deviation_band_7_data": "OR_I_ABI-L2-ESUF-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_intermediate_product_brightness_temperature_spatial_uniformity_standard_deviation_band_13_data": "OR_I_ABI-L2-ESUF-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_intermediate_product_brightness_temperature_spatial_uniformity_standard_deviation_band_14_data": "OR_I_ABI-L2-ESUF-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_spatial_uniformity_minimum_band_2_data": "OR_I_ABI-L2-ESUF-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_spatial_uniformity_standard_deviation_band_2_data": "OR_I_ABI-L2-ESUF-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_intermediate_product_surface_height_spatial_uniformity_standard_deviation_data": "OR_I_ABI-L2-ESUF-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_intermediate_product_tropopause_emissivity_band_13_data": "OR_I_ABI-L2-ETEC13F-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_intermediate_product_tropopause_emissivity_band_14_data": "OR_I_ABI-L2-ETEC14F-M6_G19_s20263421800203_e20263421809512_c*.nc",
+      "input_ABI_L2_intermediate_product_CRTM_clear_sky_brightness_temperature_band_7_data": "OR_I_ABI-L2-TARPEF_C07_s*_e*_c*.nc",
+      "input_ABI_L2_intermediate_product_CRTM_clear_sky_brightness_temperature_band_13_data": "OR_I_ABI-L2-TARPEF_C13_s*_e*_c*.nc",
+      "input_ABI_L2_intermediate_product_CRTM_clear_sky_brightness_temperature_band_14_data": "OR_I_ABI-L2-TARPEF_C14_s*_e*_c*.nc",
+      "input_ABI_L2_intermediate_product_CRTM_clear_sky_brightness_temperature_band_15_data": "OR_I_ABI-L2-TARPEF_C15_s*_e*_c*.nc",
+      "input_ABI_L2_auxiliary_solar_zenith_angle_data": "OR_I_ABI-L2-AUXF-M6_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_auxiliary_cosine_solar_zenith_angle_data": "OR_I_ABI-L2-AUXF-M6_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_auxiliary_scattering_angle_data": "OR_I_ABI-L2-AUXF-M6_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_auxiliary_sunglint_angle_data": "OR_I_ABI-L2-AUXF-M6_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_band_1_2km_data": "OR_I_ABI-L2-CMIPF-M6C01_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_band_2_2km_data": "OR_I_ABI-L2-CMIPF-M6C02_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_band_3_2km_data": "OR_I_ABI-L2-CMIPF-M6C03_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_band_4_2km_data": "OR_I_ABI-L2-CMIPF-M6C04_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_band_5_2km_data": "OR_I_ABI-L2-CMIPF-M6C05_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_band_6_2km_data": "OR_I_ABI-L2-CMIPF-M6C06_G19_s20263421800203_e20263421809*_c*.nc",
+      "input_dynamic_ancillary_global_snow_mask_data": "OR_I_ANC-GlobalSnowMask_s*_e*_c*.nc",
+      "input_dynamic_ancillary_NWP_surface_temperature_data": "OR_I_ANC-SurPress-TI_s*_e*_c*.nc",
+      "input_dynamic_ancillary_NWP_total_precipitable_water_data": "OR_I_ANC-TPW-TI_s*_e*_c*.nc",
+      "input_dynamic_ancillary_NWP_total_column_ozone_data": "OR_I_ANC-TotalOzone-TI_s*_e*_c*.nc",
+      "input_dynamic_ancillary_SST_uncertainty_data": "OR_I_ANC-SeaSurfTempUnc_s*_e*_c*.nc"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "processing_parm_version_container": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "long_name": "container for processing parameter filenames",
+      "L2_processing_parm_version": "OR_ABI-L2-PARM-ACM_v02r01.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ANC-L2-PARM-ANCILLARY_v01r00.zip, OR_ABI-L2-PARM"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "algorithm_product_version_container": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "long_name": "container for algorithm package filename and product version",
+      "algorithm_version": "OR_ABI-L2-ALG-ACM_v02r01.zip",
+      "product_version": "v02r01"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "retrieval_local_zenith_angle": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good or de",
+      "standard_name": "platform_zenith_angle",
+      "units": "degree",
+      "bounds": "retrieval_local_zenith_angle_bounds"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "quantitative_local_zenith_angle": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good quali",
+      "standard_name": "platform_zenith_angle",
+      "units": "degree",
+      "bounds": "quantitative_local_zenith_angle_bounds"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "retrieval_local_zenith_angle_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "local zenith angle degree range where good or degraded quality clear sky mask data is produced"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "quantitative_local_zenith_angle_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "local zenith angle degree range where good quality clear sky mask data is produced"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "retrieval_solar_zenith_angle": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good quality cle",
+      "standard_name": "solar_zenith_angle",
+      "units": "degree",
+      "bounds": "retrieval_solar_zenith_angle_bounds"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "twilight_solar_zenith_angle": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "midpoint of the twilight region for the angle between the line of sight to the sun and the local zenith at the observati",
+      "standard_name": "solar_zenith_angle",
+      "units": "degree",
+      "bounds": "twilight_solar_zenith_angle_bounds"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "retrieval_solar_zenith_angle_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "solar zenith angle degree range where good quality clear sky mask data is produced"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "twilight_solar_zenith_angle_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "solar zenith angle degree range for the twilight region"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "RTM_BT_comparison_wavelengths": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "ABI center wavelengths associated with radiative transfer model's brightness temperature comparison outputs",
+      "standard_name": "sensor_band_central_radiation_wavelength",
+      "units": "um"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "RTM_BT_comparison_band_ids": {
+     "shape": [
+      2
+     ],
+     "dtype": "int8",
+     "attrs": {
+      "long_name": "ABI band identifiers associated with radiative transfer model's brightness temperature comparison outputs",
+      "standard_name": "sensor_band_identifier",
+      "units": "1"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "percent_uncorrectable_GRB_errors": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[0. 1.]",
+      "long_name": "percent data lost due to uncorrectable GRB errors",
+      "units": "percent",
+      "coordinates": "t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "t: sum area: sum (uncorrectable GRB errors only)"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "percent_uncorrectable_L0_errors": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[0. 1.]",
+      "long_name": "percent data lost due to uncorrectable L0 errors",
+      "units": "percent",
+      "coordinates": "t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "t: sum area: sum (uncorrectable L0 errors only)"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    }
+   },
+   "global": {
+    "naming_authority": "gov.nesdis.noaa",
+    "Conventions": "CF-1.7",
+    "Metadata_Conventions": "Unidata Dataset Discovery v1.0",
+    "standard_name_vocabulary": "CF Standard Name Table (v35, 20 July 2016)",
+    "institution": "DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Environmental Satellite, Data, and Informatio",
+    "project": "GOES",
+    "production_site": "GCCS",
+    "production_environment": "OE",
+    "production_cluster": "L2 Blue",
+    "spatial_resolution": "2.0km at nadir",
+    "orbital_slot": "GOES-East",
+    "platform_ID": "G19",
+    "instrument_type": "GOES-R Series Advanced Baseline Imager (ABI)",
+    "scene_id": "Full Disk",
+    "instrument_ID": "FM4",
+    "dataset_name": "OR_ABI-L2-ACMF-M6_G19_s20263421800203_e20263421809512_c20263421810216.nc",
+    "iso_series_metadata_id": "b015d6f0-b002-11e1-afa6-0800200c9a66",
+    "title": "ABI L2 Clear Sky Mask",
+    "summary": "The Clear Sky Mask product consists of a binary cloud mask identifying pixels as 'clear or probably clear' or 'cloudy or probably cloudy'. The binary ",
+    "keywords": "ATMOSPHERE > CLOUDS > CLOUD AMOUNT/FREQUENCY",
+    "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0",
+    "license": "Unclassified data.  Access is restricted to approved users only.",
+    "processing_level": "National Aeronautics and Space Administration (NASA) L2",
+    "cdm_data_type": "Image",
+    "date_created": "2026-12-08T18:10:21.6Z",
+    "time_coverage_start": "2026-12-08T18:00:20.3Z",
+    "time_coverage_end": "2026-12-08T18:09:51.2Z",
+    "timeline_id": "ABI Mode 6",
+    "production_data_source": "Realtime",
+    "id": "cda87903-51f0-46b3-9e5d-205b51614044"
+   }
+  }
+ },
+ "ABI-L2-ACMC_file": {
+  "key": "ABI-L2-ACMC/2026/342/18/OR_ABI-L2-ACMC-M6_G19_s20263421801171_e20263421803544_c20263421804300.nc",
+  "dl_s": 0.2,
+  "desc": {
+   "dims": {
+    "y": 1500,
+    "x": 2500,
+    "number_of_time_bounds": 2,
+    "band": 1,
+    "number_of_image_bounds": 2,
+    "number_of_LZA_bounds": 2,
+    "number_of_SZA_bounds": 2,
+    "RTM_BT_comparison_bands": 2,
+    "number_of_focal_planes_used": 2
+   },
+   "vars": {
+    "y": {
+     "shape": [
+      1500
+     ],
+     "dtype": "int16",
+     "attrs": {
+      "scale_factor": "-5.6e-05",
+      "add_offset": "0.128212",
+      "units": "rad",
+      "axis": "Y",
+      "long_name": "GOES fixed grid projection y-coordinate",
+      "standard_name": "projection_y_coordinate"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "x": {
+     "shape": [
+      2500
+     ],
+     "dtype": "int16",
+     "attrs": {
+      "scale_factor": "5.6e-05",
+      "add_offset": "-0.101332",
+      "units": "rad",
+      "axis": "X",
+      "long_name": "GOES fixed grid projection x-coordinate",
+      "standard_name": "projection_x_coordinate"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "t": {
+     "shape": [],
+     "dtype": "float64",
+     "attrs": {
+      "long_name": "J2000 epoch mid-point between the start and end image scan in seconds",
+      "standard_name": "time",
+      "units": "seconds since 2000-01-01 12:00:00",
+      "axis": "T",
+      "bounds": "time_bounds"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "time_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float64",
+     "attrs": {
+      "long_name": "Scan start and end times in seconds since epoch (2000-01-01 12:00:00)"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "goes_imager_projection": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "perspective_point_height": "35786023.0",
+      "semi_major_axis": "6378137.0",
+      "semi_minor_axis": "6356752.31414",
+      "inverse_flattening": "298.2572221",
+      "latitude_of_projection_origin": "0.0",
+      "longitude_of_projection_origin": "-75.0",
+      "long_name": "GOES-R ABI fixed grid projection",
+      "grid_mapping_name": "geostationary",
+      "sweep_angle_axis": "x"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "y_image": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "GOES-R fixed grid projection y-coordinate center of image",
+      "standard_name": "projection_y_coordinate",
+      "units": "rad",
+      "axis": "Y"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "y_image_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "GOES-R fixed grid projection y-coordinate north/south extent of image",
+      "units": "rad"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "x_image": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "GOES-R fixed grid projection x-coordinate center of image",
+      "standard_name": "projection_x_coordinate",
+      "units": "rad",
+      "axis": "X"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "x_image_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "GOES-R fixed grid projection x-coordinate west/east extent of image",
+      "units": "rad"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "nominal_satellite_subpoint_lat": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "nominal satellite subpoint latitude (platform latitude)",
+      "standard_name": "latitude",
+      "units": "degrees_north"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "nominal_satellite_subpoint_lon": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "nominal satellite subpoint longitude (platform longitude)",
+      "standard_name": "longitude",
+      "units": "degrees_east"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "nominal_satellite_height": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "nominal satellite height above GRS 80 ellipsoid (platform altitude)",
+      "standard_name": "height_above_reference_ellipsoid",
+      "units": "km"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "geospatial_lat_lon_extent": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "geospatial_westbound_longitude": "-152.10928",
+      "geospatial_northbound_latitude": "56.76145",
+      "geospatial_eastbound_longitude": "-52.94688",
+      "geospatial_southbound_latitude": "14.57134",
+      "geospatial_lat_center": "30.083002",
+      "geospatial_lon_center": "-87.096954",
+      "geospatial_lat_nadir": "0.0",
+      "geospatial_lon_nadir": "-75.0",
+      "long_name": "geospatial latitude and longitude references",
+      "geospatial_lat_units": "degrees_north",
+      "geospatial_lon_units": "degrees_east"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "BCM": {
+     "shape": [
+      1500,
+      2500
+     ],
+     "dtype": "uint8",
+     "attrs": {
+      "_FillValue": "255",
+      "valid_range": "[0 1]",
+      "flag_values": "[0 1]",
+      "long_name": "ABI L2+ Clear Sky Mask",
+      "standard_name": "cloud_binary_mask",
+      "units": "1",
+      "resolution": "y: 0.000056 rad x: 0.000056 rad",
+      "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle t y x",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "retrieval_local_zenith_angle: point (good or degraded quality pixel produced) quantitative_local_zenith_angle: point (go",
+      "flag_meanings": "clear_or_probably_clear cloudy_or_probably_cloudy",
+      "ancillary_variables": "DQF",
+      "clear_pixel_definition": "no cloud detected and failed a test for high values of spatial heterogeneity",
+      "probably_clear_pixel_definition": "no cloud detected but passed a test for high values of spatial heterogeneity and one or more neighboring pixels identifi",
+      "probably_cloudy_pixel_definition": "cloud detected but likely contains a cloud edge, since one or more neighboring pixels are clear. pixel is probably cloud",
+      "cloudy_pixel_definition": "cloud detected and failed a test for cloud edges"
+     },
+     "chunk": "[250, 250]",
+     "filt": "{'zlib': True, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': True, 'complevel': 4, 'fletcher32': False}"
+    },
+    "ACM": {
+     "shape": [
+      1500,
+      2500
+     ],
+     "dtype": "uint8",
+     "attrs": {
+      "flag_values": "[0 1 2 3]",
+      "_FillValue": "255",
+      "long_name": "(Real-Value) four level cloud mask",
+      "flag_meanings": "clear probably_clear probably_cloudy cloudy",
+      "grid_mapping": "goes_imager_projection",
+      "coordinates": "y x"
+     },
+     "chunk": "[250, 250]",
+     "filt": "{'zlib': True, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': True, 'complevel': 4, 'fletcher32': False}"
+    },
+    "Cloud_Probabilities": {
+     "shape": [
+      1500,
+      2500
+     ],
+     "dtype": "uint16",
+     "attrs": {
+      "_FillValue": "65535",
+      "valid_range": "[0 1]",
+      "scale_factor": "1.5261e-05",
+      "add_offset": "0.0",
+      "long_name": "ABI Cloud Mask product Cloud Probabilities",
+      "grid_mapping": "goes_imager_projection",
+      "coordinates": "y x"
+     },
+     "chunk": "[250, 250]",
+     "filt": "{'zlib': True, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': True, 'complevel': 4, 'fletcher32': False}"
+    },
+    "DQF": {
+     "shape": [
+      1500,
+      2500
+     ],
+     "dtype": "uint8",
+     "attrs": {
+      "_FillValue": "255",
+      "valid_range": "[0 6]",
+      "flag_values": "[0 1 2 3 4 5 6]",
+      "number_of_qf_values": "7",
+      "percent_good_quality_qf": "1.0",
+      "percent_bad_quality_qf": "0.0",
+      "percent_space_qf": "0.0",
+      "percent_degraded_quality_qf": "0.0",
+      "long_name": "ABI L2+ Clear Sky Mask data quality flags",
+      "standard_name": "status_flag",
+      "units": "1",
+      "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle t y x",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "retrieval_local_zenith_angle: point quantitative_local_zenith_angle: point retrieval_solar_zenith_angle: point t: point ",
+      "flag_meanings": "good_quality_qf bad_quality_qf space_qf spare spare spare degraded_quality_qf"
+     },
+     "chunk": "[250, 250]",
+     "filt": "{'zlib': True, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': True, 'complevel': 4, 'fletcher32': False}"
+    },
+    "total_number_of_cloud_mask_points": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "_FillValue": "-1",
+      "long_name": "total number of clear sky mask pixels",
+      "units": "count",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment:"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "number_of_clear_pixels": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "_FillValue": "-1",
+      "long_name": "number of clear pixels that do not exceed local zenith angle threshold",
+      "units": "count",
+      "coordinates": "quantitative_local_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment:"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "number_of_probably_clear_pixels": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "_FillValue": "-1",
+      "long_name": "number of probably clear pixels (surrounding NxN pixels centered on pixel have high degree of spatial heterogeneity, and",
+      "units": "count",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment:"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "number_of_probably_cloudy_pixels": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "_FillValue": "-1",
+      "long_name": "number of probably cloudy pixels (cloud detected in pixel, likely contains a cloud edge, and one or more adjacent pixels",
+      "units": "count",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment:"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "number_of_cloudy_pixels": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "_FillValue": "-1",
+      "long_name": "number of cloudy pixels that do not exceed local zenith angle threshold",
+      "units": "count",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment:"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "percent_clear_pixels": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[0. 1.]",
+      "long_name": "percent of clear pixels that do not exceed local zenith angle threshold",
+      "standard_name": "clear_sky_area_fraction",
+      "units": "percent",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment:"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "percent_probably_clear_pixels": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[0. 1.]",
+      "long_name": "percent of probably clear pixels (surrounding NxN pixels centered on pixel have high degree of spatial heterogeneity, an",
+      "standard_name": "clear_sky_area_fraction",
+      "units": "percent",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment:"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "percent_probably_cloudy_pixels": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[0. 1.]",
+      "long_name": "percent of probably cloudy pixels (cloud detected in pixel, likely contains a cloud edge, and one or more adjacent pixel",
+      "standard_name": "cloud_area_fraction",
+      "units": "percent",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle : sum t: sum area: sum (interval: 0.000056 rad comment"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "percent_cloudy_pixels": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[0. 1.]",
+      "long_name": "percent of cloudy pixels that do not exceed local zenith angle threshold",
+      "standard_name": "cloud_area_fraction",
+      "units": "percent",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment:"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "min_obs_modeled_diff_RTM_BT_comparison_bands_all_sky": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "minimum difference of the observed and modeled brightness temperature (Joint Center for Satellite Data Assimilation Comm",
+      "units": "K",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle RTM_BT_comparison_band_ids RTM_BT_comparison_wavelengths t ",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comm"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "max_obs_modeled_diff_RTM_BT_comparison_bands_all_sky": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "maximum difference of the observed and modeled brightness temperature (Joint Center for Satellite Data Assimilation Comm",
+      "units": "K",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle RTM_BT_comparison_band_ids RTM_BT_comparison_wavelengths t ",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comm"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "mean_obs_modeled_diff_RTM_BT_comparison_bands_all_sky": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "mean difference of the observed and modeled brightness temperature (Joint Center for Satellite Data Assimilation Communi",
+      "units": "K",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle RTM_BT_comparison_band_ids RTM_BT_comparison_wavelengths t ",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "std_dev_obs_modeled_diff_RTM_BT_comparison_bands_all_sky": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "standard deviation of the difference of the observed and modeled brightness temperature values (Joint Center for Satelli",
+      "units": "K",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle RTM_BT_comparison_band_ids RTM_BT_comparison_wavelengths t ",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.0000"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "min_obs_modeled_diff_RTM_BT_comparison_bands_clear_sky": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "minimum difference of the observed and modeled brightness temperature (Joint Center for Satellite Data Assimilation Comm",
+      "units": "K",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle RTM_BT_comparison_band_ids RTM_BT_comparison_wavelengths t ",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comm"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "max_obs_modeled_diff_RTM_BT_comparison_bands_clear_sky": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "maximum difference of the observed and modeled brightness temperature (Joint Center for Satellite Data Assimilation Comm",
+      "units": "K",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle RTM_BT_comparison_band_ids RTM_BT_comparison_wavelengths t ",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comm"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "mean_obs_modeled_diff_RTM_BT_comparison_bands_clear_sky": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "mean difference of the observed and modeled brightness temperature (Joint Center for Satellite Data Assimilation Communi",
+      "units": "K",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle RTM_BT_comparison_band_ids RTM_BT_comparison_wavelengths t ",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "std_dev_obs_modeled_diff_RTM_BT_comparison_bands_clear_sky": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "standard deviation of the differences of the observed and modeled brightness temperature values (Joint Center for Satell",
+      "units": "K",
+      "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle RTM_BT_comparison_band_ids RTM_BT_comparison_wavelengths t ",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.0000"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "granule_level_quality_flag": {
+     "shape": [],
+     "dtype": "int64",
+     "attrs": {
+      "flag_masks": "[ 0  1 63]",
+      "_FillValue": "-999",
+      "valid_range": "[ 0 63]",
+      "long_name": "Cloud Mask Granule Level Degradation Quality Flag",
+      "flag_meanings": "valid_channels channel_missing algorithm_failure",
+      "units": "1"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "focal_plane_temperatures": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "long_name": "Focal Plane Temperature from the second and third focal planes used in the Cloud Mask algorithm to determine mitigation ",
+      "units": "K",
+      "coordinates": "quantitative_local_zenith_angle t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment:"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "algorithm_dynamic_input_data_container": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "long_name": "container for filenames of dynamic algorithm input data",
+      "input_ABI_L1b_radiance_band_7_2km_data": "OR_ABI-L1b-RadC-M6C07_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_ABI_L1b_FPT_from_focal_plane_2": "OR_ABI-L1b-RadC-M6C07_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_ABI_L1b_FPT_from_focal_plane_3": "OR_ABI-L1b-RadC-M6C12_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_ABI_L2_brightness_temperature_band_7_2km_data": "OR_ABI-L2-CMIPC-M6C07_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_ABI_L2_brightness_temperature_band_9_2km_data": "OR_ABI-L2-CMIPC-M6C09_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_ABI_L2_brightness_temperature_band_11_2km_data": "OR_ABI-L2-CMIPC-M6C11_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_ABI_L2_brightness_temperature_band_13_2km_data": "OR_ABI-L2-CMIPC-M6C13_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_ABI_L2_brightness_temperature_band_14_2km_data": "OR_ABI-L2-CMIPC-M6C14_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_ABI_L2_brightness_temperature_band_15_2km_data": "OR_ABI-L2-CMIPC-M6C15_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_ABI_L2_brightness_temperature_band_16_2km_data": "OR_ABI-L2-CMIPC-M6C16_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_band_2_half_km_data": "OR_I_ABI-L2-CMIPC-M6C02_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_ABI_L2_intermediate_product_top_of_atmosphere_solar_corrected_emissivities_data": "OR_I_ABI-L2-ESCC-M6_G19_s20263421801171_e20263421803544_c*.nc",
+      "input_ABI_L2_intermediate_product_brightness_temperature_spatial_uniformity_maximum_band_13_data": "OR_I_ABI-L2-ESUC-M6_G19_s20263421801171_e20263421803544_c*.nc",
+      "input_ABI_L2_intermediate_product_brightness_temperature_spatial_uniformity_maximum_band_14_data": "OR_I_ABI-L2-ESUC-M6_G19_s20263421801171_e20263421803544_c*.nc",
+      "input_ABI_L2_intermediate_product_brightness_temperature_spatial_uniformity_standard_deviation_band_7_data": "OR_I_ABI-L2-ESUC-M6_G19_s20263421801171_e20263421803544_c*.nc",
+      "input_ABI_L2_intermediate_product_brightness_temperature_spatial_uniformity_standard_deviation_band_13_data": "OR_I_ABI-L2-ESUC-M6_G19_s20263421801171_e20263421803544_c*.nc",
+      "input_ABI_L2_intermediate_product_brightness_temperature_spatial_uniformity_standard_deviation_band_14_data": "OR_I_ABI-L2-ESUC-M6_G19_s20263421801171_e20263421803544_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_spatial_uniformity_minimum_band_2_data": "OR_I_ABI-L2-ESUC-M6_G19_s20263421801171_e20263421803544_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_spatial_uniformity_standard_deviation_band_2_data": "OR_I_ABI-L2-ESUC-M6_G19_s20263421801171_e20263421803544_c*.nc",
+      "input_ABI_L2_intermediate_product_surface_height_spatial_uniformity_standard_deviation_data": "OR_I_ABI-L2-ESUC-M6_G19_s20263421801171_e20263421803544_c*.nc",
+      "input_ABI_L2_intermediate_product_tropopause_emissivity_band_13_data": "OR_I_ABI-L2-ETEC13C-M6_G19_s20263421801171_e20263421803544_c*.nc",
+      "input_ABI_L2_intermediate_product_tropopause_emissivity_band_14_data": "OR_I_ABI-L2-ETEC14C-M6_G19_s20263421801171_e20263421803544_c*.nc",
+      "input_ABI_L2_intermediate_product_CRTM_clear_sky_brightness_temperature_band_7_data": "OR_I_ABI-L2-TARPEF_C07_s*_e*_c*.nc",
+      "input_ABI_L2_intermediate_product_CRTM_clear_sky_brightness_temperature_band_13_data": "OR_I_ABI-L2-TARPEF_C13_s*_e*_c*.nc",
+      "input_ABI_L2_intermediate_product_CRTM_clear_sky_brightness_temperature_band_14_data": "OR_I_ABI-L2-TARPEF_C14_s*_e*_c*.nc",
+      "input_ABI_L2_intermediate_product_CRTM_clear_sky_brightness_temperature_band_15_data": "OR_I_ABI-L2-TARPEF_C15_s*_e*_c*.nc",
+      "input_ABI_L2_auxiliary_solar_zenith_angle_data": "OR_I_ABI-L2-AUXC-M6_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_ABI_L2_auxiliary_cosine_solar_zenith_angle_data": "OR_I_ABI-L2-AUXC-M6_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_ABI_L2_auxiliary_scattering_angle_data": "OR_I_ABI-L2-AUXC-M6_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_ABI_L2_auxiliary_sunglint_angle_data": "OR_I_ABI-L2-AUXC-M6_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_band_1_2km_data": "OR_I_ABI-L2-CMIPC-M6C01_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_band_2_2km_data": "OR_I_ABI-L2-CMIPC-M6C02_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_band_3_2km_data": "OR_I_ABI-L2-CMIPC-M6C03_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_band_4_2km_data": "OR_I_ABI-L2-CMIPC-M6C04_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_band_5_2km_data": "OR_I_ABI-L2-CMIPC-M6C05_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_ABI_L2_intermediate_product_reflectance_band_6_2km_data": "OR_I_ABI-L2-CMIPC-M6C06_G19_s20263421801171_e20263421803*_c*.nc",
+      "input_dynamic_ancillary_global_snow_mask_data": "OR_I_ANC-GlobalSnowMask_s*_e*_c*.nc",
+      "input_dynamic_ancillary_NWP_surface_temperature_data": "OR_I_ANC-SurPress-TI_s*_e*_c*.nc",
+      "input_dynamic_ancillary_NWP_total_precipitable_water_data": "OR_I_ANC-TPW-TI_s*_e*_c*.nc",
+      "input_dynamic_ancillary_NWP_total_column_ozone_data": "OR_I_ANC-TotalOzone-TI_s*_e*_c*.nc",
+      "input_dynamic_ancillary_SST_uncertainty_data": "OR_I_ANC-SeaSurfTempUnc_s*_e*_c*.nc"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "processing_parm_version_container": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "long_name": "container for processing parameter filenames",
+      "L2_processing_parm_version": "OR_ABI-L2-PARM-ACM_v02r01.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ANC-L2-PARM-ANCILLARY_v01r00.zip, OR_ABI-L2-PARM"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "algorithm_product_version_container": {
+     "shape": [],
+     "dtype": "int32",
+     "attrs": {
+      "long_name": "container for algorithm package filename and product version",
+      "algorithm_version": "OR_ABI-L2-ALG-ACM_v02r01.zip",
+      "product_version": "v02r01"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "retrieval_local_zenith_angle": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good or de",
+      "standard_name": "platform_zenith_angle",
+      "units": "degree",
+      "bounds": "retrieval_local_zenith_angle_bounds"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "quantitative_local_zenith_angle": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good quali",
+      "standard_name": "platform_zenith_angle",
+      "units": "degree",
+      "bounds": "quantitative_local_zenith_angle_bounds"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "retrieval_local_zenith_angle_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "local zenith angle degree range where good or degraded quality clear sky mask data is produced"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "quantitative_local_zenith_angle_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "local zenith angle degree range where good quality clear sky mask data is produced"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "retrieval_solar_zenith_angle": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good quality cle",
+      "standard_name": "solar_zenith_angle",
+      "units": "degree",
+      "bounds": "retrieval_solar_zenith_angle_bounds"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "twilight_solar_zenith_angle": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "midpoint of the twilight region for the angle between the line of sight to the sun and the local zenith at the observati",
+      "standard_name": "solar_zenith_angle",
+      "units": "degree",
+      "bounds": "twilight_solar_zenith_angle_bounds"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "retrieval_solar_zenith_angle_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "solar zenith angle degree range where good quality clear sky mask data is produced"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "twilight_solar_zenith_angle_bounds": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "solar zenith angle degree range for the twilight region"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "RTM_BT_comparison_wavelengths": {
+     "shape": [
+      2
+     ],
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "ABI center wavelengths associated with radiative transfer model's brightness temperature comparison outputs",
+      "standard_name": "sensor_band_central_radiation_wavelength",
+      "units": "um"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "RTM_BT_comparison_band_ids": {
+     "shape": [
+      2
+     ],
+     "dtype": "int8",
+     "attrs": {
+      "long_name": "ABI band identifiers associated with radiative transfer model's brightness temperature comparison outputs",
+      "standard_name": "sensor_band_identifier",
+      "units": "1"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "percent_uncorrectable_GRB_errors": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[0. 1.]",
+      "long_name": "percent data lost due to uncorrectable GRB errors",
+      "units": "percent",
+      "coordinates": "t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "t: sum area: sum (uncorrectable GRB errors only)"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    },
+    "percent_uncorrectable_L0_errors": {
+     "shape": [],
+     "dtype": "float32",
+     "attrs": {
+      "_FillValue": "-999.0",
+      "valid_range": "[0. 1.]",
+      "long_name": "percent data lost due to uncorrectable L0 errors",
+      "units": "percent",
+      "coordinates": "t y_image x_image",
+      "grid_mapping": "goes_imager_projection",
+      "cell_methods": "t: sum area: sum (uncorrectable L0 errors only)"
+     },
+     "chunk": "contiguous",
+     "filt": "{'zlib': False, 'szip': False, 'zstd': False, 'bzip2': False, 'blosc': False, 'shuffle': False, 'complevel': 0, 'fletcher32': False}"
+    }
+   },
+   "global": {
+    "naming_authority": "gov.nesdis.noaa",
+    "Conventions": "CF-1.7",
+    "Metadata_Conventions": "Unidata Dataset Discovery v1.0",
+    "standard_name_vocabulary": "CF Standard Name Table (v35, 20 July 2016)",
+    "institution": "DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Environmental Satellite, Data, and Informatio",
+    "project": "GOES",
+    "production_site": "GCCS",
+    "production_environment": "OE",
+    "production_cluster": "L2 Blue",
+    "spatial_resolution": "2.0km at nadir",
+    "orbital_slot": "GOES-East",
+    "platform_ID": "G19",
+    "instrument_type": "GOES-R Series Advanced Baseline Imager (ABI)",
+    "scene_id": "CONUS",
+    "instrument_ID": "FM4",
+    "dataset_name": "OR_ABI-L2-ACMC-M6_G19_s20263421801171_e20263421803544_c20263421804300.nc",
+    "iso_series_metadata_id": "b015d6f0-b002-11e1-afa6-0800200c9a66",
+    "title": "ABI L2 Clear Sky Mask",
+    "summary": "The Clear Sky Mask product consists of a binary cloud mask identifying pixels as 'clear or probably clear' or 'cloudy or probably cloudy'. The binary ",
+    "keywords": "ATMOSPHERE > CLOUDS > CLOUD AMOUNT/FREQUENCY",
+    "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0",
+    "license": "Unclassified data.  Access is restricted to approved users only.",
+    "processing_level": "National Aeronautics and Space Administration (NASA) L2",
+    "cdm_data_type": "Image",
+    "date_created": "2026-12-08T18:04:30.0Z",
+    "time_coverage_start": "2026-12-08T18:01:17.1Z",
+    "time_coverage_end": "2026-12-08T18:03:54.4Z",
+    "timeline_id": "ABI Mode 6",
+    "production_data_source": "Realtime",
+    "id": "5295972f-7b19-4443-8359-8601751c6fbd"
+   }
+  }
+ },
+ "dsr_var": "DSR",
+ "om_raw_keys": [
+  "latitude",
+  "longitude",
+  "generationtime_ms",
+  "utc_offset_seconds",
+  "timezone",
+  "timezone_abbreviation",
+  "elevation"
+ ],
+ "compare": {
+  "KISP": {
+   "pixel": [
+    737,
+    2788
+   ],
+   "noaa": {
+    "13:00": [
+     100.14497375488281,
+     91.9858627319336
+    ],
+    "13:20": [
+     146.93270874023438,
+     146.13662719726562
+    ],
+    "13:40": [
+     197.49732971191406,
+     194.79119873046875
+    ],
+    "15:00": [
+     359.6291809082031,
+     362.5464172363281
+    ],
+    "15:20": [
+     390.05035400390625,
+     394.7784423828125
+    ],
+    "15:40": [
+     416.12237548828125,
+     418.9913330078125
+    ],
+    "17:00": [
+     441.87396240234375,
+     448.6697998046875
+    ],
+    "17:20": [
+     435.8537902832031,
+     441.7696533203125
+    ],
+    "17:40": [
+     427.3843994140625,
+     427.6896057128906
+    ],
+    "19:00": [
+     308.2405090332031,
+     310.883056640625
+    ],
+    "19:20": [
+     271.4100341796875,
+     272.0255432128906
+    ],
+    "19:40": [
+     223.27178955078125,
+     223.7880859375
+    ],
+    "21:00": [
+     27.19365119934082,
+     28.81886100769043
+    ],
+    "21:20": [
+     null,
+     null
+    ],
+    "21:40": [
+     null,
+     null
+    ]
+   },
+   "openmeteo": {
+    "13:00": null,
+    "13:20": null,
+    "13:40": null,
+    "15:00": null,
+    "15:20": null,
+    "15:40": null,
+    "17:00": null,
+    "17:20": null,
+    "17:40": null,
+    "19:00": null,
+    "19:20": null,
+    "19:40": null,
+    "21:00": null,
+    "21:20": null,
+    "21:40": null
+   },
+   "om_sample": {}
+  },
+  "KDEN": {
+   "pixel": [
+    804,
+    1576
+   ],
+   "noaa": {
+    "13:00": [
+     null,
+     null
+    ],
+    "13:20": [
+     null,
+     null
+    ],
+    "13:40": [
+     null,
+     null
+    ],
+    "15:00": [
+     118.2740707397461,
+     118.22066497802734
+    ],
+    "15:20": [
+     176.2322540283203,
+     176.0262451171875
+    ],
+    "15:40": [
+     231.74118041992188,
+     231.5249786376953
+    ],
+    "17:00": [
+     419.53302001953125,
+     419.1591491699219
+    ],
+    "17:20": [
+     453.2275390625,
+     452.7366638183594
+    ],
+    "17:40": [
+     480.07781982421875,
+     479.64544677734375
+    ],
+    "19:00": [
+     518.350341796875,
+     518.4317626953125
+    ],
+    "19:20": [
+     510.2243347167969,
+     510.4913635253906
+    ],
+    "19:40": [
+     495.6661071777344,
+     495.89501953125
+    ],
+    "21:00": [
+     373.294677734375,
+     373.3531494140625
+    ],
+    "21:20": [
+     329.27667236328125,
+     329.3199157714844
+    ],
+    "21:40": [
+     279.6505432128906,
+     279.7293701171875
+    ]
+   },
+   "openmeteo": {
+    "13:00": null,
+    "13:20": null,
+    "13:40": null,
+    "15:00": null,
+    "15:20": null,
+    "15:40": null,
+    "17:00": null,
+    "17:20": null,
+    "17:40": null,
+    "19:00": null,
+    "19:20": null,
+    "19:40": null,
+    "21:00": null,
+    "21:20": null,
+    "21:40": null
+   },
+   "om_sample": {}
+  },
+  "KSEA": {
+   "pixel": [
+    594,
+    1279
+   ],
+   "noaa": {
+    "13:00": [
+     null,
+     null
+    ],
+    "13:20": [
+     null,
+     null
+    ],
+    "13:40": [
+     null,
+     null
+    ],
+    "15:00": [
+     null,
+     null
+    ],
+    "15:20": [
+     null,
+     null
+    ],
+    "15:40": [
+     null,
+     null
+    ],
+    "17:00": [
+     50.15260314941406,
+     48.428199768066406
+    ],
+    "17:20": [
+     65.62642669677734,
+     55.68950271606445
+    ],
+    "17:40": [
+     77.50648498535156,
+     73.64820098876953
+    ],
+    "19:00": [
+     125.04959106445312,
+     126.08982849121094
+    ],
+    "19:20": [
+     165.65695190429688,
+     158.43377685546875
+    ],
+    "19:40": [
+     177.1020965576172,
+     193.10748291015625
+    ],
+    "21:00": [
+     226.5908660888672,
+     220.60125732421875
+    ],
+    "21:20": [
+     151.419189453125,
+     148.7181396484375
+    ],
+    "21:40": [
+     98.38241577148438,
+     94.52159118652344
+    ]
+   },
+   "openmeteo": {
+    "13:00": null,
+    "13:20": null,
+    "13:40": null,
+    "15:00": null,
+    "15:20": null,
+    "15:40": null,
+    "17:00": null,
+    "17:20": null,
+    "17:40": null,
+    "19:00": null,
+    "19:20": null,
+    "19:40": null,
+    "21:00": null,
+    "21:20": null,
+    "21:40": null
+   },
+   "om_sample": {}
+  },
+  "KPHX": {
+   "pixel": [
+    1070,
+    1211
+   ],
+   "noaa": {
+    "13:00": [
+     null,
+     null
+    ],
+    "13:20": [
+     null,
+     null
+    ],
+    "13:40": [
+     null,
+     null
+    ],
+    "15:00": [
+     84.12177276611328,
+     72.27987670898438
+    ],
+    "15:20": [
+     145.42193603515625,
+     126.31363677978516
+    ],
+    "15:40": [
+     207.17991638183594,
+     207.46221923828125
+    ],
+    "17:00": [
+     429.993896484375,
+     426.9469299316406
+    ],
+    "17:20": [
+     475.4539794921875,
+     470.9674987792969
+    ],
+    "17:40": [
+     517.50341796875,
+     512.4929809570312
+    ],
+    "19:00": [
+     602.7010498046875,
+     601.2156982421875
+    ],
+    "19:20": [
+     606.340576171875,
+     603.708251953125
+    ],
+    "19:40": [
+     598.1687622070312,
+     598.3544311523438
+    ],
+    "21:00": [
+     512.58203125,
+     509.63677978515625
+    ],
+    "21:20": [
+     475.5455627441406,
+     472.9564208984375
+    ],
+    "21:40": [
+     430.749267578125,
+     429.1265869140625
+    ]
+   },
+   "openmeteo": {
+    "13:00": null,
+    "13:20": null,
+    "13:40": null,
+    "15:00": null,
+    "15:20": null,
+    "15:40": null,
+    "17:00": null,
+    "17:20": null,
+    "17:40": null,
+    "19:00": null,
+    "19:20": null,
+    "19:40": null,
+    "21:00": null,
+    "21:20": null,
+    "21:40": null
+   },
+   "om_sample": {}
+  }
+ }
+}
